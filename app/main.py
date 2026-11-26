@@ -3,16 +3,19 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 
 from app.db import SessionLocal, get_db
-from app.routers import appeals, olympiads, participants, schools, students, subjects
+from app.routers import appeals, auth, olympiads, participants, schools, students, subjects
+from app.dependencies import admin_only
 from app.seed import load_demo_data, seed_if_empty
+from app.services.auth_service import create_default_users
 
 app = FastAPI(
     title="APEX - Academic Platform for EXcellence",
     description="REST API for the National School Olympiad of Tajikistan: "
                 "registration, 4 rounds with anonymous scoring, appeals and results. "
-                "Data is stored in PostgreSQL.",
+                "Data is stored in PostgreSQL. Log in with POST /auth/login, then click Authorize and paste the token.",
 )
 
+app.include_router(auth.router)
 app.include_router(schools.router)
 app.include_router(students.router)
 app.include_router(subjects.router)
@@ -30,6 +33,7 @@ def add_demo_data():
     # so your own data stays after restarting the server.
     with SessionLocal() as db:
         seed_if_empty(db)
+        create_default_users(db)  # demo admin, jury and user accounts
 
 
 @app.get("/api/hello", tags=["Info"])
@@ -37,7 +41,7 @@ def hello():
     return {"message": "Welcome to APEX", "docs": "/docs"}
 
 
-@app.post("/api/demo/reset", tags=["Info"])
+@app.post("/api/demo/reset", tags=["Info"], dependencies=[Depends(admin_only)])
 def reset_demo_data(db: Session = Depends(get_db)):
     load_demo_data(db)
     return {"message": "Demo data has been reloaded"}

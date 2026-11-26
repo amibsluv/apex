@@ -6,7 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app import rules
-from app.models import Appeal
+from app.models import Appeal, User
 from app.schemas.appeal import AppealCreate, AppealReview
 from app.services.olympiad_service import find_olympiad
 from app.services.participant_service import find_by_code, save_score
@@ -19,7 +19,7 @@ def find_appeal(db: Session, appeal_id: int) -> Appeal:
     return appeal
 
 
-def create_appeal(db: Session, olympiad_id: int, data: AppealCreate) -> dict:
+def create_appeal(db: Session, olympiad_id: int, data: AppealCreate, user: User) -> dict:
     olympiad = find_olympiad(db, olympiad_id)
     p = find_by_code(db, olympiad_id, data.code)
 
@@ -48,7 +48,8 @@ def create_appeal(db: Session, olympiad_id: int, data: AppealCreate) -> dict:
     if exists:
         raise HTTPException(status_code=409, detail="An appeal for this round already exists")
 
-    appeal = Appeal(olympiad_id=olympiad_id, participant_id=p.id, code=p.code, round=round_no,
+    appeal = Appeal(olympiad_id=olympiad_id, participant_id=p.id, user_id=user.id,
+                    code=p.code, round=round_no,
                     reason=data.reason, old_score=score, status="pending")
     db.add(appeal)
     db.commit()
@@ -62,6 +63,20 @@ def get_appeals(db: Session, olympiad_id: int, status: str | None = None) -> lis
     if status:
         query = query.where(Appeal.status == status)
     return [appeal.to_dict() for appeal in db.scalars(query)]
+
+
+def get_my_appeals(db: Session, user: User) -> list:
+    """Only the appeals that this user submitted (resource ownership)."""
+    query = select(Appeal).where(Appeal.user_id == user.id).order_by(Appeal.id)
+    return [appeal.to_dict() for appeal in db.scalars(query)]
+
+
+def get_appeal_for_user(db: Session, appeal_id: int, user: User) -> dict:
+    """The owner of the appeal or an admin can see it. Everyone else gets 403."""
+    appeal = find_appeal(db, appeal_id)
+    if user.role != "admin" and appeal.user_id != user.id:
+        raise HTTPException(status_code=403, detail="You can only view your own appeals")
+    return appeal.to_dict()
 
 
 def review_appeal(db: Session, appeal_id: int, data: AppealReview) -> dict:

@@ -7,6 +7,7 @@ Relationships:
 - Olympiad    1 ── many  Participant
 - Olympiad    1 ── many  Appeal
 - Participant 1 ── many  Appeal
+- User        1 ── many  Appeal   (the user who submitted it)
 """
 from datetime import datetime
 
@@ -22,6 +23,27 @@ class ToDictMixin:
 
     def to_dict(self) -> dict:
         return {column.name: getattr(self, column.name) for column in self.__table__.columns}
+
+
+class User(ToDictMixin, Base):
+    """A person who can log in. The password is stored only as a hash."""
+    __tablename__ = "users"
+    __table_args__ = (CheckConstraint("role IN ('user', 'jury', 'admin')", name="ck_user_role"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str] = mapped_column(String(120), unique=True)
+    full_name: Mapped[str] = mapped_column(String(100))
+    hashed_password: Mapped[str] = mapped_column(String(200))
+    role: Mapped[str] = mapped_column(String(20), default="user")  # user / jury / admin
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+
+    # one user can submit many appeals
+    appeals: Mapped[list["Appeal"]] = relationship(back_populates="user")
+
+    def to_dict(self) -> dict:
+        # never return the password hash
+        return {"id": self.id, "email": self.email, "full_name": self.full_name,
+                "role": self.role, "created_at": self.created_at}
 
 
 class School(ToDictMixin, Base):
@@ -111,6 +133,7 @@ class Appeal(ToDictMixin, Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     olympiad_id: Mapped[int] = mapped_column(ForeignKey("olympiads.id", ondelete="CASCADE"))
     participant_id: Mapped[int] = mapped_column(ForeignKey("participants.id", ondelete="CASCADE"))
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
     code: Mapped[str] = mapped_column(String(30))
     round: Mapped[int] = mapped_column(Integer)
     reason: Mapped[str] = mapped_column(String(500))
@@ -122,3 +145,4 @@ class Appeal(ToDictMixin, Base):
 
     olympiad: Mapped["Olympiad"] = relationship(back_populates="appeals")
     participant: Mapped["Participant"] = relationship(back_populates="appeals")
+    user: Mapped["User | None"] = relationship(back_populates="appeals")

@@ -29,9 +29,11 @@ grade between 5 and 11, one registration per student per subject, one appeal per
 
 ## How to run (Windows)
 1. Install PostgreSQL and create a database called `apex`.
-2. Copy `.env.example` to `.env` and set your PostgreSQL password:
+2. Copy `.env.example` to `.env`, set your PostgreSQL password and a random `SECRET_KEY`:
 
         DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/apex
+        SECRET_KEY=<output of: python -c "import secrets; print(secrets.token_hex(32))">
+        ACCESS_TOKEN_EXPIRE_MINUTES=60
 
 3. Install and create the tables:
 
@@ -47,7 +49,39 @@ Demo data is added automatically the first time (when the database is empty):
 - **2025** olympiad (id 1): completed, with results and history
 - **2026** olympiad (id 2): open for registration
 
-Data stays after restarting the server. `POST /api/demo/reset` reloads the demo data.
+Data stays after restarting the server. `POST /api/demo/reset` (admin) reloads the demo data.
+
+## Authentication and authorization (Assignment 7)
+
+- **Users table** – unique email, full name, role (`user`, `jury`, `admin`) and a password **hash** (PBKDF2-SHA256 with a random salt, 600,000 iterations). The plain password is never stored or returned.
+- **POST /auth/register** – creates a user with role `user`. Email must be valid and unique (409 if taken). Password: 8+ characters with a letter and a digit (422 otherwise).
+- **POST /auth/login** – checks email and password and returns a **JWT access token** (valid 60 minutes). Wrong email or password → 401.
+- **GET /auth/me** – the current user (needs a token).
+- **GET /auth/users**, **PATCH /auth/users/{id}/role** – admin only.
+
+Send the token as `Authorization: Bearer <token>`. In Swagger: run `/auth/login`, copy `access_token`, click **Authorize**, paste it.
+
+### Demo accounts (created automatically on startup)
+
+| Email | Password | Role |
+|---|---|---|
+| admin@apex.tj | Admin12345 | admin |
+| jury@apex.tj | Jury12345 | jury |
+| user@apex.tj | User12345 | user |
+
+### Who can do what
+
+| Action | Public | user | jury | admin |
+|---|---|---|---|---|
+| View schools, students, subjects, olympiads, results, statistics | ✅ | ✅ | ✅ | ✅ |
+| Register a student (website form) | ✅ | ✅ | ✅ | ✅ |
+| Submit an appeal (saved as the user's appeal) | – | ✅ | ✅ | ✅ |
+| See own appeals (`/api/appeals/my`, `/api/appeals/{id}`) | – | owner only | owner only | all |
+| Enter and view scores | – | – | ✅ | ✅ |
+| Create / edit / delete data, start olympiad, publish results, close rounds, review appeals, see name↔code list | – | – | – | ✅ |
+
+- No token or a bad/expired token → **401 Unauthorized**
+- Logged in but the wrong role, or not the owner → **403 Forbidden**
 
 ## Workflows and business rules
 
@@ -123,6 +157,9 @@ app/
 | GET | `/api/olympiads/{id}/statistics` | participants and places by region |
 
 ## Status codes
+
+- 401 – not logged in or invalid token; 403 – no permission for this action
+
 - **200** OK, **201** Created, **204** Deleted
 - **400** a rule is broken (for example, a score too low to appeal)
 - **404** not found
