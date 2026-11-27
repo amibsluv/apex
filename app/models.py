@@ -39,6 +39,8 @@ class User(ToDictMixin, Base):
 
     # one user can submit many appeals
     appeals: Mapped[list["Appeal"]] = relationship(back_populates="user")
+    attempts: Mapped[list["AssessmentAttempt"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan")
 
     def to_dict(self) -> dict:
         # never return the password hash
@@ -146,3 +148,23 @@ class Appeal(ToDictMixin, Base):
     olympiad: Mapped["Olympiad"] = relationship(back_populates="appeals")
     participant: Mapped["Participant"] = relationship(back_populates="appeals")
     user: Mapped["User | None"] = relationship(back_populates="appeals")
+
+
+class AssessmentAttempt(ToDictMixin, Base):
+    """One finished diagnostic test of a user (APEX Intelligence)."""
+    __tablename__ = "assessment_attempts"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    subject: Mapped[str] = mapped_column(String(50))
+    score: Mapped[float]                      # percent of points, 0-100
+    correct: Mapped[int]
+    total: Mapped[int]
+    time_spent: Mapped[int] = mapped_column(default=0)              # seconds
+    topic_results: Mapped[dict] = mapped_column(JSON, default=dict)  # {"Algebra": {"correct", "total", "percent"}}
+    difficulty_results: Mapped[dict] = mapped_column(JSON, default=dict)  # {"1": {...}, "2": {...}, "3": {...}}
+    readiness: Mapped[int]                    # Olympiad Readiness Score after this test
+    readiness_parts: Mapped[dict] = mapped_column(JSON, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+
+    user: Mapped["User"] = relationship(back_populates="attempts")

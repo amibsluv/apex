@@ -83,6 +83,17 @@ Send the token as `Authorization: Bearer <token>`. In Swagger: run `/auth/login`
 - No token or a bad/expired token → **401 Unauthorized**
 - Logged in but the wrong role, or not the owner → **403 Forbidden**
 
+## APEX Intelligence (MVP)
+
+Open **http://127.0.0.1:8000/web/#intelligence** and log in (demo: user@apex.tj / User12345).
+
+- **Smart Assessment** – diagnostic test per subject (Mathematics, Physics, Informatics), 4 topics, 3 difficulty levels. Hard questions give more points. The backend checks answers (answers are never sent to the browser) and saves the result in `assessment_attempts`.
+- **Olympiad Readiness Score (0–100)** – accuracy 40% + hard questions 20% + consistency of last 3 tests 15% + improvement vs previous test 15% + topic coverage 10%. An estimate, not an official result.
+- **My Learning Path** – topics sorted from weakest to strongest, one week per topic, with lessons (Focus < 50%, Review < 80%, Strong).
+- **AI Tutor** – chat with Google Gemini (Explain / Practice / Hint modes, English / Russian / Tajik, grade 5–11). It knows the student's weak topics from the last test. The key stays in `.env` (`GEMINI_API_KEY`).
+
+Endpoints (login required): `GET /api/intelligence/test/{subject}`, `POST /api/intelligence/test`, `GET /api/intelligence/dashboard?subject=`, `POST /api/intelligence/tutor`.
+
 ## Workflows and business rules
 
 ### 1. Registration

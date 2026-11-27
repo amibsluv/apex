@@ -18,6 +18,7 @@
             </a>
             <nav class="nav-links">
                 <a href="#top">Home</a>
+                <a href="#intelligence">Intelligence</a>
                 <a href="#categories">Categories</a>
                 <a href="#rounds">Rounds</a>
                 <a href="#results">Winners</a>
@@ -80,6 +81,126 @@
                         <span class="step-num">4</span>
                         <h3>Appeals & places</h3>
                         <p>Appeals within 24 hours. Places are given by the percentage of points.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== APEX Intelligence (student dashboard) ========== -->
+        <section id="intelligence" class="section ai-section">
+            <div class="container">
+                <h2 class="title">APEX <span class="accent-text">Intelligence</span></h2>
+                <p class="subtitle">Diagnostic test → Readiness Score → Learning Path → AI Tutor. Every step uses your real results.</p>
+
+                <!-- Login / register (shown when not logged in) -->
+                <div id="ai-login" class="ai-card ai-login">
+                    <h3 id="ai-login-title">Log in to your student dashboard</h3>
+                    <form id="ai-login-form" class="form">
+                        <label id="ai-name-label" hidden>
+                            Full name
+                            <input id="ai-name" type="text" placeholder="e.g. Amina Nazarova">
+                        </label>
+                        <label>
+                            Email
+                            <input id="ai-email" type="email" placeholder="user@apex.tj" required>
+                        </label>
+                        <label>
+                            Password
+                            <input id="ai-password" type="password" placeholder="User12345" required>
+                        </label>
+                        <button type="submit" id="ai-login-btn" class="btn btn-accent btn-wide">Log in</button>
+                        <p id="ai-login-status" class="status"></p>
+                    </form>
+                    <p class="ai-muted">
+                        <a href="#" id="ai-switch">No account? Create one</a> ·
+                        Demo: user@apex.tj / User12345
+                    </p>
+                </div>
+
+                <!-- Dashboard (shown after login) -->
+                <div id="ai-app" hidden>
+                    <div class="ai-topbar">
+                        <div>
+                            <div class="ai-muted">Student dashboard</div>
+                            <strong id="ai-welcome"></strong>
+                        </div>
+                        <div id="ai-subjects" class="ai-tabs"></div>
+                        <button id="ai-logout" class="btn btn-dark">Log out</button>
+                    </div>
+
+                    <div class="ai-grid">
+                        <div class="ai-card ai-ready">
+                            <h3>Olympiad Readiness</h3>
+                            <div id="ai-ring" class="ai-ring"><span id="ai-ring-value">–</span></div>
+                            <p id="ai-ready-change" class="ai-muted"></p>
+                            <p class="ai-note">Estimated preparation indicator — not an official olympiad result.</p>
+                        </div>
+                        <div class="ai-card">
+                            <h3>Latest diagnostic test</h3>
+                            <div id="ai-latest"></div>
+                        </div>
+                        <div class="ai-card">
+                            <h3>How the score is calculated</h3>
+                            <div id="ai-parts"></div>
+                        </div>
+                    </div>
+
+                    <div class="ai-two">
+                        <div class="ai-card">
+                            <h3>Topic strengths</h3>
+                            <div id="ai-topics"></div>
+                            <h3 class="ai-mt">Progress over time</h3>
+                            <div id="ai-history" class="ai-history"></div>
+                        </div>
+                        <div class="ai-card">
+                            <h3>My Learning Path</h3>
+                            <div id="ai-path"></div>
+                        </div>
+                    </div>
+
+                    <div class="ai-card">
+                        <h3>AI Recommendations</h3>
+                        <ul id="ai-tips" class="ai-tips"></ul>
+                        <div class="ai-actions">
+                            <button id="ai-start-test" class="btn btn-accent">Take Diagnostic Test</button>
+                            <button id="ai-ask-weak" class="btn btn-dark">Ask AI Tutor about my weakest topic</button>
+                        </div>
+                    </div>
+
+                    <!-- Smart Assessment -->
+                    <div id="ai-test-box" class="ai-card" hidden>
+                        <div class="ai-test-head">
+                            <h3 id="ai-test-title">Diagnostic test</h3>
+                            <span id="ai-timer" class="chip">00:00</span>
+                        </div>
+                        <form id="ai-test-form"></form>
+                    </div>
+                    <div id="ai-report" class="ai-card" hidden></div>
+
+                    <!-- AI Tutor -->
+                    <div id="ai-tutor" class="ai-card ai-tutor">
+                        <div class="ai-test-head">
+                            <h3>AI Tutor <span class="ai-muted">· powered by Gemini</span></h3>
+                            <button id="ai-new-chat" class="btn btn-dark">New conversation</button>
+                        </div>
+                        <div class="ai-controls">
+                            <select id="ai-mode">
+                                <option value="explain">Explain mode</option>
+                                <option value="practice">Practice mode</option>
+                                <option value="hint">Hint mode</option>
+                            </select>
+                            <select id="ai-lang">
+                                <option value="en">English</option>
+                                <option value="ru">Русский</option>
+                                <option value="tg">Тоҷикӣ</option>
+                            </select>
+                            <select id="ai-grade"></select>
+                        </div>
+                        <div id="ai-chat" class="ai-chat"></div>
+                        <form id="ai-chat-form" class="ai-chat-form">
+                            <input id="ai-message" type="text" placeholder="e.g. I don't understand quadratic equations" autocomplete="off">
+                            <button type="submit" class="btn btn-accent">Send</button>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -280,5 +401,6 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="intelligence.js"></script>
 </body>
 </html>

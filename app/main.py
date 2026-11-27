@@ -3,7 +3,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 
 from app.db import SessionLocal, get_db
-from app.routers import appeals, auth, olympiads, participants, schools, students, subjects
+from app.routers import appeals, auth, intelligence, olympiads, participants, schools, students, subjects
 from app.dependencies import admin_only
 from app.seed import load_demo_data, seed_if_empty
 from app.services.auth_service import create_default_users
@@ -22,6 +22,7 @@ app.include_router(subjects.router)
 app.include_router(olympiads.router)
 app.include_router(participants.router)
 app.include_router(appeals.router)
+app.include_router(intelligence.router)
 
 # The website (HTML, CSS, JS) is served from the "web" folder at /web
 app.mount("/web", StaticFiles(directory="web", html=True), name="web")
