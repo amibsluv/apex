@@ -15,7 +15,14 @@ DATABASE_URL = os.getenv("DATABASE_URL")
 if not DATABASE_URL:
     raise RuntimeError("DATABASE_URL is not set. Create a .env file (see .env.example).")
 
-engine = create_engine(DATABASE_URL)
+# Hosting services (for example Render) give the address as "postgres://..." or "postgresql://...".
+# SQLAlchemy needs to know which driver to use, so we change it to "postgresql+psycopg://".
+for prefix in ("postgres://", "postgresql://"):
+    if DATABASE_URL.startswith(prefix):
+        DATABASE_URL = "postgresql+psycopg://" + DATABASE_URL[len(prefix):]
+
+# pool_pre_ping checks the connection before using it (cloud databases close idle connections)
+engine = create_engine(DATABASE_URL, pool_pre_ping=True)
 SessionLocal = sessionmaker(bind=engine, autoflush=False)
 
 

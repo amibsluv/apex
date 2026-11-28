@@ -1,10 +1,12 @@
 from fastapi import Depends, FastAPI
+from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 
 from app.db import SessionLocal, get_db
 from app.routers import appeals, auth, intelligence, olympiads, participants, schools, students, subjects
 from app.dependencies import admin_only
+from app.demo_intelligence import setup_demo_intelligence
 from app.seed import load_demo_data, seed_if_empty
 from app.services.auth_service import create_default_users
 
@@ -34,7 +36,14 @@ def add_demo_data():
     # so your own data stays after restarting the server.
     with SessionLocal() as db:
         seed_if_empty(db)
-        create_default_users(db)  # demo admin, jury and user accounts
+        create_default_users(db)       # demo admin, jury, teacher and user accounts
+        setup_demo_intelligence(db)    # demo student accounts with real test results
+
+
+# Opening the main address shows the website
+@app.get("/", include_in_schema=False)
+def home():
+    return RedirectResponse(url="/web/")
 
 
 @app.get("/api/hello", tags=["Info"])
@@ -45,4 +54,5 @@ def hello():
 @app.post("/api/demo/reset", tags=["Info"], dependencies=[Depends(admin_only)])
 def reset_demo_data(db: Session = Depends(get_db)):
     load_demo_data(db)
+    setup_demo_intelligence(db)
     return {"message": "Demo data has been reloaded"}

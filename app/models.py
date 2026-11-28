@@ -12,7 +12,7 @@ Relationships:
 from datetime import datetime
 
 from sqlalchemy import (JSON, CheckConstraint, DateTime, ForeignKey, Integer,
-                        String, UniqueConstraint, func)
+                        String, Text, UniqueConstraint, func)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
@@ -28,14 +28,24 @@ class ToDictMixin:
 class User(ToDictMixin, Base):
     """A person who can log in. The password is stored only as a hash."""
     __tablename__ = "users"
-    __table_args__ = (CheckConstraint("role IN ('user', 'jury', 'admin')", name="ck_user_role"),)
+    __table_args__ = (CheckConstraint("role IN ('user', 'jury', 'admin', 'teacher')", name="ck_user_role"),
+                      UniqueConstraint("student_id", name="uq_users_student_id"))
 
     id: Mapped[int] = mapped_column(primary_key=True)
     email: Mapped[str] = mapped_column(String(120), unique=True)
     full_name: Mapped[str] = mapped_column(String(100))
     hashed_password: Mapped[str] = mapped_column(String(200))
-    role: Mapped[str] = mapped_column(String(20), default="user")  # user / jury / admin
+    role: Mapped[str] = mapped_column(String(20), default="user")  # user / jury / admin / teacher
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+    # A student's account can be linked to their olympiad student record (no duplicated data)
+    student_id: Mapped[int | None] = mapped_column(
+        ForeignKey("students.id", ondelete="SET NULL", name="fk_users_student_id"), nullable=True)
+    # A teacher monitors the students of one school
+    school_id: Mapped[int | None] = mapped_column(
+        ForeignKey("schools.id", ondelete="SET NULL", name="fk_users_school_id"), nullable=True)
+
+    student: Mapped["Student | None"] = relationship()
+    school: Mapped["School | None"] = relationship()
 
     # one user can submit many appeals
     appeals: Mapped[list["Appeal"]] = relationship(back_populates="user")
@@ -45,7 +55,8 @@ class User(ToDictMixin, Base):
     def to_dict(self) -> dict:
         # never return the password hash
         return {"id": self.id, "email": self.email, "full_name": self.full_name,
-                "role": self.role, "created_at": self.created_at}
+                "role": self.role, "created_at": self.created_at,
+                "student_id": self.student_id, "school_id": self.school_id}
 
 
 class School(ToDictMixin, Base):
@@ -163,8 +174,52 @@ class AssessmentAttempt(ToDictMixin, Base):
     time_spent: Mapped[int] = mapped_column(default=0)              # seconds
     topic_results: Mapped[dict] = mapped_column(JSON, default=dict)  # {"Algebra": {"correct", "total", "percent"}}
     difficulty_results: Mapped[dict] = mapped_column(JSON, default=dict)  # {"1": {...}, "2": {...}, "3": {...}}
+    mode: Mapped[str] = mapped_column(String(20), default="diagnostic",
+                                      server_default="diagnostic")  # diagnostic / adaptive
     readiness: Mapped[int]                    # Olympiad Readiness Score after this test
     readiness_parts: Mapped[dict] = mapped_column(JSON, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
 
     user: Mapped["User"] = relationship(back_populates="attempts")
+
+
+class Conversation(ToDictMixin, Base):
+    """One saved AI Tutor chat of a user."""
+    __tablename__ = "conversations"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    title: Mapped[str] = mapped_column(String(80))
+    subject: Mapped[str] = mapped_column(String(50))
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+
+    messages: Mapped[list["Message"]] = relationship(
+        back_populates="conversation", cascade="all, delete-orphan", order_by="Message.id")
+
+
+class Message(ToDictMixin, Base):
+    """One message in a conversation: from the student or from the AI."""
+    __tablename__ = "messages"
+    __table_args__ = (CheckConstraint("role IN ('student', 'ai')", name="ck_message_role"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    conversation_id: Mapped[int] = mapped_column(ForeignKey("conversations.id", ondelete="CASCADE"), index=True)
+    role: Mapped[str] = mapped_column(String(10))
+    text: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+
+    conversation: Mapped["Conversation"] = relationship(back_populates="messages")
+
+
+class LessonProgress(ToDictMixin, Base):
+    """A lesson of the learning path that a user marked as done."""
+    __tablename__ = "lesson_progress"
+    __table_args__ = (UniqueConstraint("user_id", "subject", "topic", "lesson", name="uq_lesson_progress"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    subject: Mapped[str] = mapped_column(String(50))
+    topic: Mapped[str] = mapped_column(String(50))
+    lesson: Mapped[str] = mapped_column(String(100))
+    completed_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())

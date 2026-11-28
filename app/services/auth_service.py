@@ -3,8 +3,8 @@ from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import User
-from app.schemas.user import RoleUpdate, UserLogin, UserRegister
+from app.models import School, Student, User
+from app.schemas.user import RoleUpdate, UserLinks, UserLogin, UserRegister
 from app.security import create_access_token, hash_password, verify_password
 
 
@@ -50,12 +50,41 @@ def change_role(db: Session, user_id: int, data: RoleUpdate, current_user: User)
     return user.to_dict()
 
 
+def update_links(db: Session, user_id: int, data: UserLinks) -> dict:
+    user = db.get(User, user_id)
+    if user is None:
+        raise HTTPException(status_code=404, detail=f"User with id {user_id} not found")
+
+    if data.student_id is not None:
+        if data.student_id == 0:
+            user.student_id = None
+        else:
+            if db.get(Student, data.student_id) is None:
+                raise HTTPException(status_code=404, detail=f"Student with id {data.student_id} not found")
+            owner = db.scalar(select(User).where(User.student_id == data.student_id, User.id != user.id))
+            if owner:
+                raise HTTPException(status_code=409, detail="This student is already linked to another account")
+            user.student_id = data.student_id
+
+    if data.school_id is not None:
+        if data.school_id == 0:
+            user.school_id = None
+        else:
+            if db.get(School, data.school_id) is None:
+                raise HTTPException(status_code=404, detail=f"School with id {data.school_id} not found")
+            user.school_id = data.school_id
+
+    db.commit()
+    return user.to_dict()
+
+
 def create_default_users(db: Session):
     """Creates the demo admin and jury accounts if they do not exist yet."""
     defaults = [
         ("admin@apex.tj", "APEX Administrator", "Admin12345", "admin"),
         ("jury@apex.tj", "Olympiad Jury", "Jury12345", "jury"),
         ("user@apex.tj", "Regular User", "User12345", "user"),
+        ("teacher@apex.tj", "School Teacher", "Teacher12345", "teacher"),
     ]
     for email, name, password, role in defaults:
         if db.scalar(select(User).where(User.email == email)) is None:

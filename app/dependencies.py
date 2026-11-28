@@ -53,3 +53,4 @@ def require_roles(*roles: str):
 # Short names used in the routers
 admin_only = require_roles("admin")
 jury_or_admin = require_roles("jury", "admin")
+teacher_or_admin = require_roles("teacher", "admin")

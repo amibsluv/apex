@@ -7,6 +7,7 @@ class Role(str, Enum):
     user = "user"    # regular user: can view public data and submit appeals
     jury = "jury"    # can enter and correct scores (by anonymous code)
     admin = "admin"  # organizer: can do everything
+    teacher = "teacher"  # sees APEX Intelligence analytics of the students of one school
 
 
 class UserRegister(BaseModel):
@@ -29,3 +30,10 @@ class UserLogin(BaseModel):
 
 class RoleUpdate(BaseModel):
     role: Role
+
+
+class UserLinks(BaseModel):
+    """Admin connects an account to an olympiad student (student) or to a school (teacher).
+    Send 0 to remove a link."""
+    student_id: int | None = Field(default=None, ge=0, examples=[1])
+    school_id: int | None = Field(default=None, ge=0, examples=[1])

@@ -1,0 +1,34 @@
+# Render Blueprint: creates the PostgreSQL database and the web service in one step.
+# Render reads this file when you choose "New > Blueprint" and select this GitHub repository.
+databases:
+  - name: apex-db
+    plan: free
+    region: frankfurt          # the region closest to Tajikistan
+    databaseName: apex
+    user: apex
+
+services:
+  - type: web
+    name: apex
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    # 1) create / update the tables  2) start the server on the port Render gives us
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/hello
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DATABASE_URL          # filled in automatically from the database above
+        fromDatabase:
+          name: apex-db
+          property: connectionString
+      - key: SECRET_KEY            # Render makes a long random secret
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: GEMINI_API_KEY        # you paste your key in the Render dashboard (never in GitHub)
+        sync: false
+      - key: GEMINI_MODEL          # the model name that works in your AI Studio account
+        sync: false

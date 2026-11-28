@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.db import get_db
 from app.dependencies import admin_only, get_current_user
 from app.models import User
-from app.schemas.user import RoleUpdate, UserLogin, UserRegister
+from app.schemas.user import RoleUpdate, UserLinks, UserLogin, UserRegister
 from app.services import auth_service
 
 router = APIRouter(prefix="/auth", tags=["Auth"])
@@ -34,3 +34,9 @@ def list_users(db: Session = Depends(get_db), admin: User = Depends(admin_only))
 def change_role(user_id: int, data: RoleUpdate, db: Session = Depends(get_db),
                 admin: User = Depends(admin_only)):
     return auth_service.change_role(db, user_id, data, admin)
+
+
+@router.patch("/users/{user_id}/links")
+def update_links(user_id: int, data: UserLinks, db: Session = Depends(get_db),
+                 admin: User = Depends(admin_only)):
+    return auth_service.update_links(db, user_id, data)

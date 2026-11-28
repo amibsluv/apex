@@ -16,10 +16,19 @@ from app.services import (olympiad_service, participant_service, round_service,
                           school_service, student_service, subject_service)
 
 
+OLYMPIAD_TABLES = ["appeals", "participants", "olympiads", "students", "subjects", "schools"]
+
+
 def clear_all(db: Session):
-    """Deletes all rows and restarts the ids from 1."""
-    db.execute(text("TRUNCATE appeals, participants, olympiads, students, subjects, schools "
-                    "RESTART IDENTITY CASCADE"))
+    """Deletes all olympiad rows and restarts their ids from 1.
+
+    User accounts are kept (TRUNCATE ... CASCADE would also delete the users table,
+    because users point to students and schools), so DELETE is used instead.
+    """
+    db.execute(text("UPDATE users SET student_id = NULL, school_id = NULL"))
+    for table in OLYMPIAD_TABLES:
+        db.execute(text(f"DELETE FROM {table}"))
+        db.execute(text(f"ALTER SEQUENCE {table}_id_seq RESTART WITH 1"))
     db.commit()
 
 
