@@ -3,145 +3,175 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>APEX - National School Olympiad of Tajikistan</title>
-
+    <title>APEX — National School Olympiad of Tajikistan</title>
+    <meta name="description" content="APEX: National School Olympiad of Tajikistan with adaptive tests, Olympiad Readiness Score and an AI tutor.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
 
     <!-- ========== Navigation ========== -->
-    <header class="navbar">
+    <header class="navbar" id="navbar">
         <div class="nav-inner">
             <a href="#top" class="logo">
+                <span class="logo-mark">A</span>
                 <span class="logo-main">APEX</span>
-                <span class="logo-small">Academic<br>Platform for<br>EXcellence</span>
             </a>
             <nav class="nav-links">
-                <a href="#top">Home</a>
-                <a href="#intelligence">Intelligence</a>
-                <a href="#panel" class="needs-login" hidden>Dashboard</a>
-                <a href="#categories">Categories</a>
-                <a href="#results">Winners</a>
-                <a href="#rules">Rules</a>
-                <a href="#add">Apply</a>
-                <a href="#faq">FAQ</a>
+                <a href="#top" data-i18n="nav.home">Home</a>
+                <a href="#intelligence" data-i18n="nav.intelligence">Intelligence</a>
+                <a href="#panel" class="needs-login" hidden data-i18n="nav.dashboard">Dashboard</a>
+                <a href="#categories" data-i18n="nav.subjects">Subjects</a>
+                <a href="#results" data-i18n="nav.winners">Winners</a>
+                <a href="#rules" data-i18n="nav.rules">Rules</a>
+                <a href="#faq" data-i18n="nav.faq">FAQ</a>
             </nav>
-            <div class="nav-buttons" id="account"></div>
+            <div class="nav-right">
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button data-lang="tg" title="Тоҷикӣ">TJ</button>
+                    <button data-lang="ru" title="Русский">RU</button>
+                    <button data-lang="en" title="English">EN</button>
+                </div>
+                <div class="nav-buttons" id="account"></div>
+            </div>
         </div>
     </header>
 
     <!-- ========== Hero ========== -->
     <section class="hero" id="top">
-        <div class="hero-content">
-            <p class="hero-date" id="hero-date">Republic of Tajikistan</p>
-            <p class="hero-sub">National School Olympiad</p>
-            <h1 id="hero-title">APEX OLYMPIAD</h1>
-            <p class="hero-status" id="hero-status">Loading...</p>
-            <a href="#results" class="btn btn-accent btn-big">WINNER LIST</a>
+        <div class="container hero-grid">
+            <div class="hero-content reveal">
+                <div class="hero-pills">
+                    <span class="pill"><span data-i18n="hero.country">Republic of Tajikistan</span> <b id="hero-year"></b></span>
+                    <span class="pill pill-live" id="hero-status" data-i18n="hero.loading">Loading...</span>
+                </div>
+                <p class="hero-sub" data-i18n="hero.sub">National School Olympiad</p>
+                <h1 data-i18n="hero.title">Where Tajikistan's brightest minds rise</h1>
+                <p class="hero-lead" data-i18n="hero.lead"></p>
+                <div class="hero-actions">
+                    <a href="#intelligence" class="btn btn-accent btn-big" data-i18n="hero.start">Start practising</a>
+                    <a href="#results" class="btn btn-ghost btn-big" data-i18n="hero.winners">See the winners</a>
+                </div>
+            </div>
+            <div class="hero-visual reveal">
+                <div class="hero-photo"><img src="img/hero.jpg?v=3" alt="Tajik students with medals and the flag of Tajikistan"></div>
+                <div class="float-chip chip-a">🥇 <span data-i18n="hero.chip1"></span></div>
+                <div class="float-chip chip-b"><b id="hero-subjects">7</b> <span data-i18n="hero.chip2">subjects</span></div>
+                <div class="float-chip chip-c">✨ <span data-i18n="hero.chip3"></span></div>
+            </div>
         </div>
     </section>
 
     <!-- ========== Numbers ========== -->
     <section class="stats-bar">
-        <div class="container stats">
-            <div class="stat"><b id="stat-olympiads">-</b><span>Olympiads</span></div>
-            <div class="stat"><b id="stat-schools">-</b><span>Schools</span></div>
-            <div class="stat"><b id="stat-students">-</b><span>Students</span></div>
-            <div class="stat"><b id="stat-subjects">-</b><span>Subjects</span></div>
+        <div class="container stats glass">
+            <div class="stat"><b id="stat-olympiads">–</b><span data-i18n="stats.olympiads">Olympiads</span></div>
+            <div class="stat"><b id="stat-schools">–</b><span data-i18n="stats.schools">Schools</span></div>
+            <div class="stat"><b id="stat-students">–</b><span data-i18n="stats.students">Students</span></div>
+            <div class="stat"><b id="stat-subjects">–</b><span data-i18n="stats.subjects">Subjects</span></div>
         </div>
     </section>
 
     <main>
 
-        <!-- ========== About / how it works ========== -->
+        <!-- ========== How it works ========== -->
         <section class="section">
             <div class="container">
-                <h2 class="title">How APEX works</h2>
-                <p class="subtitle">From school registration to the national final, in one platform.</p>
-
+                <h2 class="title reveal" data-i18n="how.title">How APEX works</h2>
+                <p class="subtitle reveal" data-i18n="how.sub"></p>
                 <div class="steps">
-                    <div class="step">
-                        <span class="step-num">1</span>
-                        <h3>Register</h3>
-                        <p>Schools register up to 3 students per subject, grades 5 to 11.</p>
-                    </div>
-                    <div class="step">
-                        <span class="step-num">2</span>
-                        <h3>Anonymous code</h3>
-                        <p>Every participant gets a code like MATH-2026-0013. The jury never sees names.</p>
-                    </div>
-                    <div class="step">
-                        <span class="step-num">3</span>
-                        <h3>Four rounds</h3>
-                        <p>Written work (60) + test (40). Students who reach the pass mark advance.</p>
-                    </div>
-                    <div class="step">
-                        <span class="step-num">4</span>
-                        <h3>Appeals & places</h3>
-                        <p>Appeals within 24 hours. Places are given by the percentage of points.</p>
-                    </div>
+                    <div class="step glass reveal"><span class="step-icon">📝</span><span class="step-num">01</span>
+                        <h3 data-i18n="how.s1"></h3><p data-i18n="how.s1t"></p></div>
+                    <div class="step glass reveal"><span class="step-icon">🔐</span><span class="step-num">02</span>
+                        <h3 data-i18n="how.s2"></h3><p data-i18n="how.s2t"></p></div>
+                    <div class="step glass reveal"><span class="step-icon">🏁</span><span class="step-num">03</span>
+                        <h3 data-i18n="how.s3"></h3><p data-i18n="how.s3t"></p></div>
+                    <div class="step glass reveal"><span class="step-icon">⚖️</span><span class="step-num">04</span>
+                        <h3 data-i18n="how.s4"></h3><p data-i18n="how.s4t"></p></div>
                 </div>
             </div>
         </section>
 
         <!-- ========== APEX Intelligence (student dashboard) ========== -->
-        <section id="intelligence" class="section ai-section">
+        <section id="intelligence" class="section section-glow">
             <div class="container">
-                <h2 class="title">APEX <span class="accent-text">Intelligence</span></h2>
-                <p class="subtitle">Adaptive test → Readiness Score → Learning Path → AI Tutor. Every step uses your real results.</p>
+                <h2 class="title reveal" data-i18n="ai.title">APEX Intelligence</h2>
+                <p class="subtitle reveal" data-i18n="ai.sub"></p>
 
                 <!-- Shown when nobody is logged in -->
-                <div id="ai-guest" class="ai-card ai-guest">
+                <div id="ai-guest" class="ai-card ai-guest reveal">
                     <div class="ai-guest-steps">
-                        <div><b>1</b>Take an adaptive test</div>
-                        <div><b>2</b>Get your Readiness Score</div>
-                        <div><b>3</b>Follow your Learning Path</div>
-                        <div><b>4</b>Practise with the AI Tutor</div>
+                        <div><b>1</b><span data-i18n="ai.g1"></span></div>
+                        <div><b>2</b><span data-i18n="ai.g2"></span></div>
+                        <div><b>3</b><span data-i18n="ai.g3"></span></div>
+                        <div><b>4</b><span data-i18n="ai.g4"></span></div>
+                        <div><b>5</b><span data-i18n="ai.g5"></span></div>
                     </div>
-                    <button class="btn btn-accent btn-big" data-open-login>Log in to start</button>
+                    <button class="btn btn-accent btn-big" data-open-login data-i18n="ai.loginStart">Log in to start</button>
                 </div>
 
                 <!-- Student dashboard (after login) -->
                 <div id="ai-app" hidden>
                     <div class="ai-topbar">
                         <div>
-                            <div class="ai-muted">Student dashboard</div>
-                            <strong id="ai-welcome"></strong>
+                            <div class="ai-muted" data-i18n="ai.dashboard">Student dashboard</div>
+                            <strong id="ai-welcome" class="ai-welcome"></strong>
                             <div id="ai-profile" class="ai-muted"></div>
                         </div>
                         <div id="ai-subjects" class="ai-tabs"></div>
                     </div>
 
+                    <!-- Achievements strip -->
+                    <div class="ai-card ach-strip" id="ach-strip">
+                        <div class="ach-level">
+                            <div class="ach-level-ring" id="ach-ring"><span id="ach-level">1</span></div>
+                            <div>
+                                <b id="ach-level-text">Level 1</b>
+                                <div class="ai-bar ai-bar-thin"><div id="ach-xp-bar" style="width:0%"></div></div>
+                                <span class="ai-muted" id="ach-xp-text"></span>
+                            </div>
+                        </div>
+                        <div class="ach-streak">
+                            <span class="flame" id="ach-flame">🔥</span>
+                            <div><b id="ach-streak">0</b> <span data-i18n="ach.streak">day streak</span>
+                                <div class="ai-muted" id="ach-streak-sub"></div></div>
+                        </div>
+                        <div class="ach-badges-mini" id="ach-badges-mini"></div>
+                    </div>
+
                     <div class="ai-grid">
                         <div class="ai-card ai-ready">
-                            <h3>Olympiad Readiness</h3>
+                            <h3 data-i18n="ai.readiness">Olympiad Readiness</h3>
                             <div id="ai-ring" class="ai-ring"><span id="ai-ring-value">–</span></div>
                             <p id="ai-ready-change" class="ai-muted"></p>
-                            <p class="ai-note">Estimated preparation indicator — not an official olympiad result.</p>
+                            <p class="ai-note" data-i18n="ai.readinessNote"></p>
                         </div>
                         <div class="ai-card">
-                            <h3>Latest test</h3>
+                            <h3 data-i18n="ai.latest">Latest test</h3>
                             <div id="ai-latest"></div>
                         </div>
                         <div class="ai-card">
-                            <h3>How the score is calculated</h3>
+                            <h3 data-i18n="ai.formula">How the score is calculated</h3>
                             <div id="ai-parts"></div>
                         </div>
                     </div>
 
                     <div class="ai-card ai-next" id="ai-next-box">
                         <div>
-                            <div class="ai-muted">Recommended next activity</div>
-                            <strong id="ai-next-text">Take your first test</strong>
+                            <div class="ai-muted" data-i18n="ai.next">Recommended next activity</div>
+                            <strong id="ai-next-text"></strong>
                         </div>
                         <div class="ai-actions">
-                            <button id="ai-start-adaptive" class="btn btn-accent">Adaptive test</button>
-                            <button id="ai-start-test" class="btn btn-dark">Full diagnostic</button>
+                            <button id="ai-start-adaptive" class="btn btn-accent" data-i18n="ai.adaptive">Adaptive test</button>
+                            <button id="ai-start-test" class="btn btn-ghost" data-i18n="ai.full">Full diagnostic</button>
                         </div>
                     </div>
 
                     <!-- Smart Assessment -->
-                    <div id="ai-test-box" class="ai-card" hidden>
+                    <div id="ai-test-box" class="ai-card ai-test" hidden>
                         <div class="ai-test-head">
                             <h3 id="ai-test-title">Test</h3>
                             <div class="ai-actions">
@@ -156,58 +186,74 @@
 
                     <div class="ai-two">
                         <div class="ai-card">
-                            <h3>Topic strengths</h3>
+                            <h3 data-i18n="ai.topics">Topic strengths</h3>
                             <div id="ai-topics"></div>
-                            <h3 class="ai-mt">Readiness over time</h3>
+                            <h3 class="ai-mt" data-i18n="ai.history">Readiness over time</h3>
                             <div id="ai-history" class="ai-history"></div>
                         </div>
                         <div class="ai-card">
                             <div class="ai-test-head">
-                                <h3>My Learning Path</h3>
-                                <span id="ai-path-progress" class="chip">0% done</span>
+                                <h3 data-i18n="ai.path">My Learning Path</h3>
+                                <span id="ai-path-progress" class="chip"></span>
                             </div>
                             <div id="ai-path"></div>
                         </div>
                     </div>
 
                     <div class="ai-card">
-                        <h3>AI Recommendations</h3>
+                        <h3 data-i18n="ai.tips">AI Recommendations</h3>
                         <ul id="ai-tips" class="ai-tips"></ul>
-                        <button id="ai-ask-weak" class="btn btn-dark">Ask AI Tutor about my weakest topic</button>
+                        <button id="ai-ask-weak" class="btn btn-ghost" data-i18n="ai.askWeak"></button>
                     </div>
 
                     <!-- AI Tutor -->
                     <div id="ai-tutor" class="ai-card ai-tutor">
                         <div class="ai-test-head">
-                            <h3>AI Tutor <span class="ai-muted">· powered by Gemini</span></h3>
-                            <button id="ai-new-chat" class="btn btn-dark">+ New conversation</button>
+                            <h3><span data-i18n="tutor.title">AI Tutor</span> <span class="ai-muted" data-i18n="tutor.powered"></span></h3>
+                            <button id="ai-new-chat" class="btn btn-ghost" data-i18n="tutor.new">+ New conversation</button>
                         </div>
                         <div class="ai-tutor-layout">
                             <aside class="ai-convs">
-                                <div class="ai-muted">My conversations</div>
+                                <div class="ai-muted" data-i18n="tutor.mine">My conversations</div>
                                 <div id="ai-conv-list"></div>
                             </aside>
                             <div>
                                 <div class="ai-controls">
                                     <select id="ai-mode" aria-label="Mode">
-                                        <option value="explain">Explain mode</option>
-                                        <option value="practice">Practice mode</option>
-                                        <option value="hint">Hint mode</option>
+                                        <option value="explain" data-i18n="tutor.explain">Explain mode</option>
+                                        <option value="practice" data-i18n="tutor.practice">Practice mode</option>
+                                        <option value="hint" data-i18n="tutor.hint">Hint mode</option>
                                     </select>
                                     <select id="ai-lang" aria-label="Language">
-                                        <option value="en">English</option>
-                                        <option value="ru">Русский</option>
                                         <option value="tg">Тоҷикӣ</option>
+                                        <option value="ru">Русский</option>
+                                        <option value="en">English</option>
                                     </select>
                                     <select id="ai-grade" aria-label="Grade"></select>
                                 </div>
                                 <div id="ai-chat" class="ai-chat"></div>
                                 <form id="ai-chat-form" class="ai-chat-form">
                                     <input id="ai-message" type="text" maxlength="2000" autocomplete="off"
-                                           placeholder="e.g. I don't understand quadratic equations">
-                                    <button type="submit" class="btn btn-accent">Send</button>
+                                           data-i18n-placeholder="tutor.placeholder">
+                                    <button type="submit" class="btn btn-accent" data-i18n="tutor.send">Send</button>
                                 </form>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievements + leaderboard -->
+                    <div class="ai-two">
+                        <div class="ai-card">
+                            <div class="ai-test-head">
+                                <h3 data-i18n="ach.title">Achievements</h3>
+                                <span class="chip" id="ach-count"></span>
+                            </div>
+                            <div id="ach-badges" class="badges"></div>
+                        </div>
+                        <div class="ai-card">
+                            <h3 data-i18n="ach.leaderboard">Leaderboard</h3>
+                            <p class="ai-muted" data-i18n="ach.lbSub"></p>
+                            <div id="ach-leaderboard"></div>
                         </div>
                     </div>
                 </div>
@@ -215,243 +261,179 @@
         </section>
 
         <!-- ========== Dashboard: panels for each role (after login) ========== -->
-        <section id="panel" class="section section-alt needs-login" hidden>
+        <section id="panel" class="section needs-login" hidden>
             <div class="container">
-                <h2 class="title">My <span class="accent-text">Dashboard</span></h2>
+                <h2 class="title" data-i18n="panel.title">My Dashboard</h2>
                 <p class="subtitle" id="panel-subtitle"></p>
                 <div id="panel-tabs" class="ai-tabs panel-tabs"></div>
                 <div id="panel-body"></div>
             </div>
         </section>
 
-        <!-- ========== Categories (subjects with pictures) ========== -->
-        <section id="categories" class="section section-alt">
+        <!-- ========== Subjects ========== -->
+        <section id="categories" class="section">
             <div class="container">
-                <h2 class="title">Categories</h2>
-                <p class="subtitle">Subjects available for participation in the olympiad.</p>
-
+                <h2 class="title reveal" data-i18n="subj.title">Subjects</h2>
+                <p class="subtitle reveal" data-i18n="subj.sub"></p>
                 <div id="subjects-list" class="categories"></div>
             </div>
         </section>
 
         <!-- ========== Rounds ========== -->
-        <section id="rounds" class="section">
+        <section id="rounds" class="section section-glow">
             <div class="container">
-                <h2 class="title">Olympiad rounds</h2>
-                <p class="subtitle">Four rounds every school year, according to the official regulations.</p>
-
+                <h2 class="title reveal" data-i18n="rounds.title">Olympiad rounds</h2>
+                <p class="subtitle reveal" data-i18n="rounds.sub"></p>
                 <div class="rounds">
-                    <div class="round-card" data-round="1">
-                        <span class="round-num">01</span>
-                        <h3>Institutional</h3>
-                        <p>Held in every school</p>
-                        <span class="round-date">until 20 October</span>
-                    </div>
-                    <div class="round-card" data-round="2">
-                        <span class="round-num">02</span>
-                        <h3>District (city)</h3>
-                        <p>Best students of each district</p>
-                        <span class="round-date">until 20 December</span>
-                    </div>
-                    <div class="round-card" data-round="3">
-                        <span class="round-num">03</span>
-                        <h3>Regional</h3>
-                        <p>Top 4 + 4 per subject advance</p>
-                        <span class="round-date">until 20 February</span>
-                    </div>
-                    <div class="round-card" data-round="4">
-                        <span class="round-num">04</span>
-                        <h3>Republican</h3>
-                        <p>The national final</p>
-                        <span class="round-date">until 20 April</span>
-                    </div>
+                    <div class="round-card glass reveal" data-round="1"><span class="round-num">01</span>
+                        <h3 data-i18n="rounds.r1"></h3><p data-i18n="rounds.r1t"></p><span class="round-date" data-i18n="rounds.r1d"></span></div>
+                    <div class="round-card glass reveal" data-round="2"><span class="round-num">02</span>
+                        <h3 data-i18n="rounds.r2"></h3><p data-i18n="rounds.r2t"></p><span class="round-date" data-i18n="rounds.r2d"></span></div>
+                    <div class="round-card glass reveal" data-round="3"><span class="round-num">03</span>
+                        <h3 data-i18n="rounds.r3"></h3><p data-i18n="rounds.r3t"></p><span class="round-date" data-i18n="rounds.r3d"></span></div>
+                    <div class="round-card glass reveal" data-round="4"><span class="round-num">04</span>
+                        <h3 data-i18n="rounds.r4"></h3><p data-i18n="rounds.r4t"></p><span class="round-date" data-i18n="rounds.r4d"></span></div>
                 </div>
             </div>
         </section>
 
         <!-- ========== Winners ========== -->
-        <section id="results" class="section section-alt">
+        <section id="results" class="section">
             <div class="container">
-                <h2 class="title">Winners</h2>
-                <p class="subtitle">Final results of the republican round.</p>
-
+                <h2 class="title reveal" data-i18n="win.title">Winners</h2>
+                <p class="subtitle reveal" data-i18n="win.sub"></p>
                 <div class="controls">
-                    <select id="olympiad-select">
-                        <option value="">Loading olympiads...</option>
-                    </select>
-                    <button id="results-btn" class="btn btn-accent">Show Results</button>
+                    <select id="olympiad-select"><option value="" data-i18n="win.loadingOl"></option></select>
+                    <button id="results-btn" class="btn btn-accent" data-i18n="win.show">Show results</button>
                 </div>
-
                 <p id="results-status" class="status"></p>
                 <div id="results-list" class="grid"></div>
             </div>
         </section>
 
         <!-- ========== Student history ========== -->
-        <section id="history" class="section">
+        <section id="history" class="section section-glow">
             <div class="container">
-                <h2 class="title">Student history</h2>
-                <p class="subtitle">Every olympiad, round and score of a student, across all years.</p>
-
+                <h2 class="title reveal" data-i18n="hist.title">Student history</h2>
+                <p class="subtitle reveal" data-i18n="hist.sub"></p>
                 <div class="controls">
-                    <select id="student-select">
-                        <option value="">Loading students...</option>
-                    </select>
-                    <button id="history-btn" class="btn btn-accent">Show History</button>
+                    <select id="student-select"><option value="" data-i18n="hist.loading"></option></select>
+                    <button id="history-btn" class="btn btn-accent" data-i18n="hist.show">Show history</button>
                 </div>
-
                 <p id="history-status" class="status"></p>
                 <div id="history-list" class="timeline"></div>
             </div>
         </section>
 
         <!-- ========== Rules ========== -->
-        <section id="rules" class="section section-alt">
+        <section id="rules" class="section">
             <div class="container">
-                <h2 class="title">Rules</h2>
-                <p class="subtitle">Main rules from the official olympiad regulations.</p>
-
+                <h2 class="title reveal" data-i18n="rules.title">Rules</h2>
+                <p class="subtitle reveal" data-i18n="rules.sub"></p>
                 <div class="rules">
-                    <div class="rule"><b>5-11</b><span>Grades that can take part</span></div>
-                    <div class="rule"><b>3</b><span>Students per school in one subject</span></div>
-                    <div class="rule"><b>2</b><span>Subjects per student</span></div>
-                    <div class="rule"><b>60 + 40</b><span>Written work + test points</span></div>
-                    <div class="rule"><b>50% / 60%</b><span>Pass mark: general / new-type schools</span></div>
-                    <div class="rule"><b>4 + 4</b><span>Students per subject in the final</span></div>
-                    <div class="rule"><b>24 h</b><span>Time to submit an appeal</span></div>
-                    <div class="rule"><b>&gt; 40</b><span>Points needed to appeal</span></div>
+                    <div class="rule glass reveal"><b>5–11</b><span data-i18n="rules.1"></span></div>
+                    <div class="rule glass reveal"><b>3</b><span data-i18n="rules.2"></span></div>
+                    <div class="rule glass reveal"><b>2</b><span data-i18n="rules.3"></span></div>
+                    <div class="rule glass reveal"><b>60 + 40</b><span data-i18n="rules.4"></span></div>
+                    <div class="rule glass reveal"><b>50% / 60%</b><span data-i18n="rules.5"></span></div>
+                    <div class="rule glass reveal"><b>4 + 4</b><span data-i18n="rules.6"></span></div>
+                    <div class="rule glass reveal"><b>24 h</b><span data-i18n="rules.7"></span></div>
+                    <div class="rule glass reveal"><b>&gt; 40</b><span data-i18n="rules.8"></span></div>
                 </div>
             </div>
         </section>
 
         <!-- ========== Register a student ========== -->
-        <section id="add" class="section">
+        <section id="add" class="section section-glow">
             <div class="container narrow">
-                <h2 class="title">Register a student</h2>
-                <p class="subtitle">Add a new student to the platform.</p>
-
-                <form id="student-form" class="form">
-                    <label>
-                        First name
-                        <input id="first-name" type="text" placeholder="e.g. Farrukh" required>
-                    </label>
-                    <label>
-                        Last name
-                        <input id="last-name" type="text" placeholder="e.g. Rahimov" required>
-                    </label>
-                    <label>
-                        Grade
-                        <input id="grade" type="number" placeholder="5 - 11" required>
-                    </label>
-                    <label>
-                        School
-                        <select id="school-select" required></select>
-                    </label>
-                    <button type="submit" class="btn btn-accent btn-wide">Add Student</button>
+                <h2 class="title reveal" data-i18n="add.title">Register a student</h2>
+                <p class="subtitle reveal" data-i18n="add.sub"></p>
+                <form id="student-form" class="form glass reveal">
+                    <label><span data-i18n="add.first">First name</span>
+                        <input id="first-name" type="text" placeholder="Farrukh" required minlength="2" maxlength="50"></label>
+                    <label><span data-i18n="add.last">Last name</span>
+                        <input id="last-name" type="text" placeholder="Rahimov" required minlength="2" maxlength="50"></label>
+                    <label><span data-i18n="add.grade">Grade</span>
+                        <input id="grade" type="number" min="5" max="11" placeholder="5 – 11" required></label>
+                    <label><span data-i18n="add.school">School</span>
+                        <select id="school-select" required></select></label>
+                    <button type="submit" class="btn btn-accent btn-wide" data-i18n="add.btn">Add student</button>
                     <p id="form-status" class="status"></p>
                 </form>
             </div>
         </section>
 
         <!-- ========== FAQ ========== -->
-        <section id="faq" class="section section-alt">
+        <section id="faq" class="section">
             <div class="container narrow">
-                <h2 class="title">FAQ</h2>
-                <p class="subtitle">Frequently asked questions.</p>
-
+                <h2 class="title reveal" data-i18n="faq.title">FAQ</h2>
+                <p class="subtitle reveal" data-i18n="faq.sub"></p>
                 <div class="faq">
-                    <details>
-                        <summary>Who can take part?</summary>
-                        <p>Students from grade 5 to 11. Each school can send up to 3 students in one subject,
-                           and a student can compete in up to 2 subjects.</p>
-                    </details>
-                    <details>
-                        <summary>How is scoring kept fair?</summary>
-                        <p>Every participant gets an anonymous code. The jury sees only the code, never the
-                           student's name or school.</p>
-                    </details>
-                    <details>
-                        <summary>How do I advance to the next round?</summary>
-                        <p>Reach at least 50% (general schools) or 60% (lyceums, gymnasiums, Presidential schools).
-                           From the regional round, the best 4 + 4 students per subject go to the final.</p>
-                    </details>
-                    <details>
-                        <summary>Can I appeal my score?</summary>
-                        <p>Yes, within 24 hours after the results are published, if you scored more than 40 points.
-                           One appeal per round.</p>
-                    </details>
-                    <details>
-                        <summary>How are places given?</summary>
-                        <p>90-100 points: 1st place, 75-89: 2nd place, from the pass mark: 3rd place.
-                           Other finalists receive a Certificate of Honor.</p>
-                    </details>
+                    <details class="glass"><summary data-i18n="faq.q6"></summary><p data-i18n="faq.a6"></p></details>
+                    <details class="glass"><summary data-i18n="faq.q1"></summary><p data-i18n="faq.a1"></p></details>
+                    <details class="glass"><summary data-i18n="faq.q2"></summary><p data-i18n="faq.a2"></p></details>
+                    <details class="glass"><summary data-i18n="faq.q3"></summary><p data-i18n="faq.a3"></p></details>
+                    <details class="glass"><summary data-i18n="faq.q4"></summary><p data-i18n="faq.a4"></p></details>
+                    <details class="glass"><summary data-i18n="faq.q5"></summary><p data-i18n="faq.a5"></p></details>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <!-- ========== Footer / contact ========== -->
+    <!-- ========== Footer ========== -->
     <footer class="footer" id="contact">
         <div class="container footer-inner">
             <div>
-                <a href="#top" class="logo">
-                    <span class="logo-main">APEX</span>
-                    <span class="logo-small">Academic<br>Platform for<br>EXcellence</span>
-                </a>
-                <p class="footer-text">National School Olympiad platform of Tajikistan.</p>
+                <a href="#top" class="logo"><span class="logo-mark">A</span><span class="logo-main">APEX</span></a>
+                <p class="footer-text" data-i18n="foot.text"></p>
             </div>
             <div class="footer-col">
-                <h4>Platform</h4>
-                <a href="#categories">Categories</a>
-                <a href="#results">Winners</a>
-                <a href="#rules">Rules</a>
-                <a href="/docs">API Docs</a>
+                <h4 data-i18n="foot.platform">Platform</h4>
+                <a href="#intelligence" data-i18n="nav.intelligence"></a>
+                <a href="#categories" data-i18n="nav.subjects"></a>
+                <a href="#results" data-i18n="nav.winners"></a>
+                <a href="/docs" data-i18n="foot.api"></a>
             </div>
             <div class="footer-col">
-                <h4>Contact</h4>
-                <span>Dushanbe, Tajikistan</span>
-                <a href="https://github.com/amibsluv/apex">GitHub repository</a>
-                <a href="#top">Back to top ↑</a>
+                <h4 data-i18n="foot.contact">Contact</h4>
+                <span data-i18n="foot.city"></span>
+                <a href="https://github.com/amibsluv/apex" data-i18n="foot.repo"></a>
+                <a href="#top" data-i18n="foot.top"></a>
             </div>
         </div>
-        <p class="footer-small">© APEX · Built with FastAPI, PostgreSQL, HTML, CSS and JavaScript</p>
+        <p class="footer-small" data-i18n="foot.small"></p>
     </footer>
 
     <!-- ========== Login / register window ========== -->
     <div id="login-modal" class="modal" hidden>
         <div class="modal-box" role="dialog" aria-labelledby="login-title">
             <button id="login-close" class="modal-close" aria-label="Close">×</button>
-            <h3 id="login-title">Log in to APEX</h3>
+            <h3 id="login-title"></h3>
             <form id="login-form" class="form">
-                <label id="login-name-label" hidden>
-                    Full name
-                    <input id="login-name" type="text" placeholder="e.g. Amina Nazarova" maxlength="100">
-                </label>
-                <label>
-                    Email
-                    <input id="login-email" type="email" placeholder="you@example.com" required>
-                </label>
-                <label>
-                    Password
-                    <input id="login-password" type="password" placeholder="8+ characters, a letter and a number" required>
-                </label>
-                <button type="submit" id="login-submit" class="btn btn-accent btn-wide">Log in</button>
+                <label id="login-name-label" hidden><span data-i18n="login.name"></span>
+                    <input id="login-name" type="text" maxlength="100" data-i18n-placeholder="login.namePh"></label>
+                <label><span data-i18n="login.email"></span>
+                    <input id="login-email" type="email" placeholder="you@example.com" required></label>
+                <label><span data-i18n="login.password"></span>
+                    <input id="login-password" type="password" required data-i18n-placeholder="login.passPh"></label>
+                <button type="submit" id="login-submit" class="btn btn-accent btn-wide"></button>
                 <p id="login-status" class="status"></p>
             </form>
-            <p class="ai-muted"><a href="#" id="login-switch">No account? Create one</a></p>
+            <p class="ai-muted"><a href="#" id="login-switch"></a></p>
             <div id="login-demo" class="login-demo">
-                <div class="ai-muted">Demo accounts (click to fill):</div>
-                <button type="button" data-email="user@apex.tj" data-password="User12345"><b>Student</b> user@apex.tj</button>
-                <button type="button" data-email="teacher@apex.tj" data-password="Teacher12345"><b>Teacher</b> teacher@apex.tj</button>
-                <button type="button" data-email="jury@apex.tj" data-password="Jury12345"><b>Jury</b> jury@apex.tj</button>
-                <button type="button" data-email="admin@apex.tj" data-password="Admin12345"><b>Admin</b> admin@apex.tj</button>
+                <div class="ai-muted" data-i18n="login.demo"></div>
+                <button type="button" data-email="user@apex.tj" data-password="User12345"><b data-i18n="role.user"></b> user@apex.tj</button>
+                <button type="button" data-email="teacher@apex.tj" data-password="Teacher12345"><b data-i18n="role.teacher"></b> teacher@apex.tj</button>
+                <button type="button" data-email="jury@apex.tj" data-password="Jury12345"><b data-i18n="role.jury"></b> jury@apex.tj</button>
+                <button type="button" data-email="admin@apex.tj" data-password="Admin12345"><b data-i18n="role.admin"></b> admin@apex.tj</button>
             </div>
         </div>
     </div>
 
     <div id="toast" class="toast" role="status"></div>
 
+    <script src="i18n.js"></script>
     <script src="api.js"></script>
     <script src="script.js"></script>
     <script src="intelligence.js"></script>

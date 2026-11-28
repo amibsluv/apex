@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06b6d4"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.28" r="0.65"><stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#ffffff" fill-opacity="0.13"/></pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#dots)"/>
+  <rect width="800" height="500" fill="url(#glow)"/>
+  <circle cx="640" cy="90" r="150" fill="#ffffff" fill-opacity="0.06"/>
+  <circle cx="110" cy="460" r="190" fill="#000000" fill-opacity="0.12"/>
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+
+    <circle cx="400" cy="250" r="180" stroke-width="10" stroke-opacity="0.9"/>
+    <ellipse cx="400" cy="250" rx="80" ry="180" stroke-width="6" stroke-opacity="0.7"/>
+    <path d="M220 250 L580 250 M245 160 L555 160 M245 340 L555 340" stroke-width="6" stroke-opacity="0.6"/>
+    <path d="M60 440 L170 300 L230 380 L300 270 L420 440 Z" fill="#fff" fill-opacity="0.18" stroke-width="6"/>
+    <path d="M285 290 L300 270 L318 296" stroke-width="6"/>
+    <path d="M640 120 L700 60 M700 60 L700 100 M700 60 L660 60" stroke-width="6" stroke-opacity="0.8"/>
+    <text x="620" y="470" font-family="Georgia, serif" font-size="46" fill="#fff" fill-opacity="0.6" stroke="none">N 38°</text>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#0e7490"/></linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.28" r="0.65"><stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#ffffff" fill-opacity="0.13"/></pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#dots)"/>
+  <rect width="800" height="500" fill="url(#glow)"/>
+  <circle cx="640" cy="90" r="150" fill="#ffffff" fill-opacity="0.06"/>
+  <circle cx="110" cy="460" r="190" fill="#000000" fill-opacity="0.12"/>
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+
+    <path d="M300 60 C 500 140, 300 240, 500 320 S 300 460, 500 480" stroke-width="10" stroke-opacity="0.9"/>
+    <path d="M500 60 C 300 140, 500 240, 300 320 S 500 460, 300 480" stroke-width="10" stroke-opacity="0.9"/>
+    <path d="M335 105 L465 105 M330 200 L470 200 M335 290 L465 290 M330 385 L470 385" stroke-width="6" stroke-opacity="0.6"/>
+    <path d="M630 150 C 700 120, 740 200, 690 240 C 650 270, 600 230, 630 150 Z" stroke-width="6" stroke-opacity="0.75"/>
+    <path d="M660 160 L690 230" stroke-width="6" stroke-opacity="0.6"/>
+    <circle cx="140" cy="200" r="70" stroke-width="6" stroke-opacity="0.7"/><circle cx="150" cy="195" r="22" fill="#fff" fill-opacity="0.6" stroke="none"/>
+  </g>
+</svg>

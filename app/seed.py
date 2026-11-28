@@ -6,7 +6,7 @@
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
-from app.models import School
+from app.models import School, Subject
 from app.schemas.olympiad import OlympiadCreate
 from app.schemas.participant import ParticipantCreate, ScoreCreate
 from app.schemas.school import SchoolCreate
@@ -15,6 +15,8 @@ from app.schemas.subject import SubjectCreate
 from app.services import (olympiad_service, participant_service, round_service,
                           school_service, student_service, subject_service)
 
+
+OLYMPIAD_SUBJECTS = ["Mathematics", "Physics", "Informatics", "Chemistry", "Biology", "Geography", "History"]
 
 OLYMPIAD_TABLES = ["appeals", "participants", "olympiads", "students", "subjects", "schools"]
 
@@ -50,8 +52,8 @@ def load_demo_data(db: Session):
     ]:
         school_service.create_school(db, SchoolCreate(name=name, region=region, school_type=school_type))
 
-    # Subjects
-    for name in ["Mathematics", "Physics", "Informatics"]:
+    # Subjects (the first 3 keep ids 1-3, the demo participants use them)
+    for name in OLYMPIAD_SUBJECTS:
         subject_service.create_subject(db, SubjectCreate(name=name))
 
     # Students (3 in each school)
@@ -90,3 +92,12 @@ def load_demo_data(db: Session):
     for student_id in range(4, 10):
         participant_service.register_participant(db,
             olympiad["id"], ParticipantCreate(student_id=student_id, subject_id=3))
+
+
+def ensure_subjects(db: Session):
+    """Adds subjects that are missing (for databases created before the new subjects existed)."""
+    existing = {s.name for s in db.scalars(select(Subject))}
+    for name in OLYMPIAD_SUBJECTS:
+        if name not in existing:
+            db.add(Subject(name=name))
+    db.commit()

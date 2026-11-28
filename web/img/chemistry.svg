@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f97316"/><stop offset="1" stop-color="#be123c"/></linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.28" r="0.65"><stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#ffffff" fill-opacity="0.13"/></pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#dots)"/>
+  <rect width="800" height="500" fill="url(#glow)"/>
+  <circle cx="640" cy="90" r="150" fill="#ffffff" fill-opacity="0.06"/>
+  <circle cx="110" cy="460" r="190" fill="#000000" fill-opacity="0.12"/>
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+
+    <path d="M340 90 L340 210 L230 400 Q 220 430 255 430 L545 430 Q 580 430 570 400 L460 210 L460 90" stroke-width="10"/>
+    <path d="M315 90 L485 90" stroke-width="10"/>
+    <path d="M265 340 Q 330 310 400 340 T 535 340" stroke-width="6" stroke-opacity="0.8"/>
+    <circle cx="360" cy="385" r="14" fill="#fff" fill-opacity="0.8" stroke="none"/>
+    <circle cx="440" cy="370" r="9" fill="#fff" fill-opacity="0.7" stroke="none"/>
+    <circle cx="610" cy="150" r="30" stroke-width="6"/><circle cx="690" cy="230" r="22" stroke-width="6"/><path d="M630 172 L675 213" stroke-width="6"/>
+    <text x="70" y="160" font-family="Georgia, serif" font-size="70" fill="#fff" fill-opacity="0.65" stroke="none">H₂O</text>
+  </g>
+</svg>

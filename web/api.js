@@ -1,13 +1,16 @@
 // ===================== APEX shared API + login =====================
-// Used by every page part: keeps the JWT token, the logged-in user,
-// sends requests with "Authorization: Bearer <token>" and shows errors.
+// Used by every part of the page: keeps the JWT token and the logged-in user,
+// sends requests with "Authorization: Bearer <token>" and the chosen language ("X-Lang"),
+// and shows errors. Texts come from i18n.js (t()).
 
 const Auth = {
     token: null,
     user: null,      // {id, email, full_name, role, student_id, school_id}
 };
 
-const ROLE_NAMES = { user: "Student", jury: "Jury", admin: "Admin", teacher: "Teacher" };
+function roleName(role) {
+    return t("role." + role);
+}
 
 
 // ---------- Small helpers ----------
@@ -28,7 +31,7 @@ function apiErrorMessage(data, status) {
             return (field ? field + ": " : "") + err.msg.replace("Value error, ", "");
         }).join("; ");
     }
-    return `Request failed (HTTP ${status})`;
+    return t("err.request", { status });
 }
 
 function storage(action, value) {
@@ -40,12 +43,18 @@ function storage(action, value) {
     return null;
 }
 
+function showStatus(id, text, type) {
+    const status = document.getElementById(id);
+    status.textContent = text;
+    status.className = "status " + (type || "");
+}
+
 
 // ---------- Requests ----------
 
 // Sends a request. Returns the JSON data, or throws an Error with a readable message.
 async function api(path, method = "GET", body = null) {
-    const options = { method, headers: {} };
+    const options = { method, headers: { "X-Lang": LANG } };
     if (Auth.token) options.headers["Authorization"] = "Bearer " + Auth.token;
     if (body !== null) {
         options.headers["Content-Type"] = "application/json";
@@ -56,7 +65,7 @@ async function api(path, method = "GET", body = null) {
     try {
         response = await fetch(path, options);
     } catch (e) {
-        throw new Error("The server is not available. Check that it is running and try again.");
+        throw new Error(t("err.server"));
     }
 
     if (response.status === 204) return null;
@@ -64,7 +73,7 @@ async function api(path, method = "GET", body = null) {
 
     if (response.status === 401 && Auth.token && !path.startsWith("/auth/login")) {
         logout();   // token expired or invalid
-        openLogin("Your session has expired. Please log in again.");
+        openLogin(t("login.expired"));
     }
     if (!response.ok) {
         const error = new Error(apiErrorMessage(data, response.status));
@@ -80,7 +89,15 @@ function toast(text, type = "success") {
     box.textContent = text;
     box.className = "toast show " + type;
     clearTimeout(box.timer);
-    box.timer = setTimeout(() => { box.className = "toast"; }, 3500);
+    box.timer = setTimeout(() => { box.className = "toast"; }, type === "badge-toast" ? 4500 : 3500);
+}
+
+// Shows "New badge!" messages one after another
+function celebrate(codes) {
+    (codes || []).forEach((code, i) => {
+        setTimeout(() => toast(t("ach.new", { name: t("badge." + code) }), "badge-toast"), 1200 + i * 4700);
+    });
+    if (codes && codes.length) document.dispatchEvent(new CustomEvent("apex:badges"));
 }
 
 
@@ -133,19 +150,19 @@ function renderAccount() {
     const box = document.getElementById("account");
     document.querySelectorAll(".needs-login").forEach(el => { el.hidden = !Auth.user; });
     if (!Auth.user) {
-        box.innerHTML = `<button class="btn btn-accent" id="login-open">Log in</button>`;
+        box.innerHTML = `<button class="btn btn-accent" id="login-open">${t("nav.login")}</button>`;
         document.getElementById("login-open").addEventListener("click", () => openLogin());
         return;
     }
     box.innerHTML = `
         <a href="#panel" class="account-chip" title="${esc(Auth.user.email)}">
             <span class="account-avatar">${esc(Auth.user.full_name.charAt(0).toUpperCase())}</span>
-            <span><b>${esc(Auth.user.full_name.split(" ")[0])}</b><small>${ROLE_NAMES[Auth.user.role]}</small></span>
+            <span><b>${esc(Auth.user.full_name.split(" ")[0])}</b><small>${roleName(Auth.user.role)}</small></span>
         </a>
-        <button class="btn btn-dark" id="logout-btn">Log out</button>`;
+        <button class="btn btn-ghost" id="logout-btn">${t("nav.logout")}</button>`;
     document.getElementById("logout-btn").addEventListener("click", () => {
         logout();
-        toast("You have logged out.");
+        toast(t("login.bye"));
     });
 }
 
@@ -169,9 +186,9 @@ function setRegisterMode(on) {
     registerMode = on;
     document.getElementById("login-name-label").hidden = !on;
     document.getElementById("login-name").required = on;
-    document.getElementById("login-title").textContent = on ? "Create an account" : "Log in to APEX";
-    document.getElementById("login-submit").textContent = on ? "Create account" : "Log in";
-    document.getElementById("login-switch").textContent = on ? "Already have an account? Log in" : "No account? Create one";
+    document.getElementById("login-title").textContent = on ? t("login.create") : t("login.title");
+    document.getElementById("login-submit").textContent = on ? t("login.createBtn") : t("login.btn");
+    document.getElementById("login-switch").textContent = on ? t("login.toLogin") : t("login.toCreate");
     document.getElementById("login-demo").hidden = on;
     showStatus("login-status", "");
 }
@@ -182,7 +199,7 @@ async function submitLogin(event) {
     const password = document.getElementById("login-password").value;
     const button = document.getElementById("login-submit");
     button.disabled = true;
-    showStatus("login-status", "Please wait...");
+    showStatus("login-status", t("login.wait"));
 
     try {
         if (registerMode) {
@@ -192,7 +209,7 @@ async function submitLogin(event) {
         const user = await login(email, password);
         closeLogin();
         event.target.reset();
-        toast(`Welcome, ${user.full_name}!`);
+        toast(t("login.welcome", { name: user.full_name }));
     } catch (error) {
         showStatus("login-status", error.message, "error");
     } finally {
@@ -200,7 +217,33 @@ async function submitLogin(event) {
     }
 }
 
-function initAuth() {
+
+// ---------- Start: language buttons, navbar, scroll animations, login ----------
+
+function initPage() {
+    applyI18n();
+    setRegisterMode(false);
+
+    document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+    document.addEventListener("apex:lang", () => { renderAccount(); setRegisterMode(registerMode); });
+
+    // navbar gets a glass background after scrolling a little
+    const navbar = document.getElementById("navbar");
+    const onScroll = () => navbar.classList.toggle("scrolled", window.scrollY > 20);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // elements with class "reveal" appear when they come into view
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+            if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+        }), { threshold: 0.12 });
+        document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    } else {
+        document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
+    }
+
+    // login window
     document.getElementById("login-form").addEventListener("submit", submitLogin);
     document.getElementById("login-close").addEventListener("click", closeLogin);
     document.getElementById("login-modal").addEventListener("click", event => {
@@ -210,7 +253,6 @@ function initAuth() {
         event.preventDefault();
         setRegisterMode(!registerMode);
     });
-    // demo accounts: click to fill the form
     document.getElementById("login-demo").addEventListener("click", event => {
         const row = event.target.closest("[data-email]");
         if (!row) return;
@@ -220,5 +262,10 @@ function initAuth() {
     document.addEventListener("keydown", event => {
         if (event.key === "Escape") closeLogin();
     });
+}
+
+function initAuth() {
     restoreSession();
 }
+
+initPage();

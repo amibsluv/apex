@@ -4,8 +4,9 @@
 > The free Render server sleeps after 15 minutes without visitors — the first page load can take about a minute.
 
 Full-stack platform for the **National School Olympiad of Tajikistan**: FastAPI + PostgreSQL backend,
-HTML/CSS/JavaScript frontend, JWT login with roles, and **APEX Intelligence** (adaptive tests,
-Olympiad Readiness Score, learning path, AI tutor, teacher analytics).
+HTML/CSS/JavaScript frontend, JWT login with roles, and **APEX Intelligence** (adaptive tests in
+**7 subjects**, Olympiad Readiness Score, learning path, AI tutor, achievements, teacher analytics).
+The whole website works in **Tajik, Russian and English** (switch TJ / RU / EN in the top bar).
 The rules follow the official regulations of the Ministry of Education and Science of Tajikistan (2022).
 
 ## What it does
@@ -135,6 +136,9 @@ The backend checks every permission again (401/403) — hiding a button is only 
 | GitHub blocked `git push` | GitHub secret scanning found the API key | Removed the key from `.env.example`, `git commit --amend` |
 | Hero photo did not change | Browser cache (DevTools) | `hero.jpg?v=2` |
 | Navbar cut off on laptops | Screenshots at 1140 px | Smaller gaps under 1280 px |
+| Old databases had only 3 subjects | Test with a database from before | `ensure_subjects()` adds missing subjects on startup |
+| "Strongest topic … (0%)" when all topics were 0% | Reading the Russian dashboard | Show it only when there is a real difference |
+| Learning-path label stretched into an oval | Screenshot review | `align-items: flex-start` |
 
 Tools used: Swagger `/docs`, browser DevTools (Console + Network), server logs, FastAPI `TestClient` test scripts, Playwright screenshots.
 
@@ -147,17 +151,26 @@ The AI Tutor inside APEX uses the Google Gemini API; its key is stored only in e
 
 Open **/web/#intelligence** and log in.
 
+- **7 subjects** – Mathematics, Physics, Informatics, Chemistry, Biology, Geography, History.
+  Each has 4 topics × 3 difficulty levels = 12 hand-written, checked questions (`app/questions/`),
+  in three languages. Multiple-choice answers are graded by the option number, so the language does not matter.
 - **Adaptive test** – one question at a time. Start medium; 2 correct in a row → harder, 2 wrong in a row → easier and the topic is marked "needs practice". No randomness. Answers are checked on the server.
-- **Full diagnostic** – all questions of the subject (Mathematics, Physics, Informatics).
+- **Full diagnostic** – all 12 questions of the subject.
 - **Olympiad Readiness Score (0–100)** – accuracy 40% + hard questions 20% + consistency of last 3 tests 15% + improvement 15% + topic coverage 10%. An estimate, not an official result.
-- **My Learning Path** – weakest topic first, one week per topic; lessons can be ticked as done (`lesson_progress` table), progress % and the next recommended activity.
-- **AI Tutor** – Google Gemini; Explain / Practice / Hint modes, English / Russian / Tajik, grade from the linked student. Conversations are saved (`conversations`, `messages`) and each user sees only their own.
+- **My Learning Path** – weakest topic first, one week per topic; lessons can be ticked as done (`lesson_progress`), progress % and the next recommended activity.
+- **AI Tutor** – Google Gemini; Explain / Practice / Hint modes, answers in Tajik / Russian / English, grade from the linked student. Conversations are saved (`conversations`, `messages`); each user sees only their own.
+- **Achievements** – XP (tests, lessons, tutor questions), levels, a day streak 🔥, 14 badges and a student leaderboard. Everything is calculated from real saved activity (`app/services/achievement_service.py`), nothing is stored twice. New badges pop up right after the action.
 - **Teacher analytics** – class averages per topic, difficult topics, students who need support, learning-path completion; a teacher sees only their own school.
+
+### Languages
+- Website texts: `web/i18n.js` (418 keys × 3 languages). The choice is remembered in the browser.
+- The browser sends the language in the `X-Lang` header (`en`, `ru`, `tg`); the backend answers with translated
+  questions, topics, lessons and recommendations (`app/i18n.py`, `app/question_bank.py`). Error messages from the API stay in English.
 
 Endpoints (login required): `GET /api/intelligence/test/{subject}`, `POST /api/intelligence/adaptive`, `POST /api/intelligence/test`,
 `GET /api/intelligence/dashboard`, `POST /api/intelligence/progress`, `POST /api/intelligence/tutor`,
-`GET|DELETE /api/intelligence/conversations/{id}`, `GET /api/intelligence/teacher` (teacher/admin),
-`PATCH /auth/users/{id}/links` (admin).
+`GET|DELETE /api/intelligence/conversations/{id}`, `GET /api/intelligence/achievements`, `GET /api/intelligence/leaderboard`,
+`GET /api/intelligence/teacher` (teacher/admin), `PATCH /auth/users/{id}/links` (admin).
 
 ## Workflows and business rules
 
@@ -206,13 +219,15 @@ app/
 ├── security.py          # password hashing + JWT
 ├── dependencies.py      # get_current_user, role checks
 ├── rules.py             # official olympiad rules (constants)
-├── question_bank.py     # test questions + study plan
+├── question_bank.py     # all subjects, study plans, translations of topics/lessons
+├── questions/           # the 84 test questions (exact sciences, science, humanities) in 3 languages
+├── i18n.py              # backend sentences in 3 languages + X-Lang header
 ├── seed.py, demo_intelligence.py   # demo data
 ├── schemas/             # Pydantic models (request validation)
 ├── services/            # business logic
 └── routers/             # API endpoints
 alembic/                 # database migrations
-web/                     # frontend: index.html, style.css, api.js, script.js, intelligence.js, panel.js
+web/                     # frontend: index.html, style.css, i18n.js, api.js, script.js, intelligence.js, panel.js, img/
 render.yaml              # deployment (Render Blueprint)
 ```
 

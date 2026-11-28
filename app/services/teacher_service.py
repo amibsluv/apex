@@ -4,8 +4,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models import School, Student, User
-from app.question_bank import STUDY_PLAN
-from app.services.intelligence_service import done_lessons, find_questions, latest_attempts
+from app.question_bank import STUDY_PLAN, subject_name, topic_name
+from app.services.intelligence_service import done_lessons, find_questions, latest_attempts, subjects_list
 
 SUPPORT_READINESS = 50   # below this readiness a student "needs support"
 DIFFICULT_TOPIC = 60     # class average below this = topic needs attention
@@ -27,7 +27,7 @@ def teacher_school(db: Session, user: User, school_id: int | None) -> School:
     return school
 
 
-def class_report(db: Session, user: User, subject: str, school_id: int | None = None) -> dict:
+def class_report(db: Session, user: User, subject: str, school_id: int | None = None, lang: str = "en") -> dict:
     find_questions(subject)
     school = teacher_school(db, user, school_id)
 
@@ -46,7 +46,8 @@ def class_report(db: Session, user: User, subject: str, school_id: int | None = 
             latest = attempts[0]
             row.update({"score": latest.score, "readiness": latest.readiness,
                         "last_test": latest.created_at.strftime("%d.%m.%Y"),
-                        "weak_topics": [t for t, r in latest.topic_results.items() if r["percent"] < 50]})
+                        "weak_topics": [topic_name(t, lang) for t, r in latest.topic_results.items()
+                                        if r["percent"] < 50]})
             if len(attempts) > 1:
                 row["change"] = latest.readiness - attempts[1].readiness
             row["needs_support"] = latest.readiness < SUPPORT_READINESS or (row["change"] or 0) < -5
@@ -61,11 +62,13 @@ def class_report(db: Session, user: User, subject: str, school_id: int | None = 
         students.append(row)
 
     tested = [s for s in students if s["readiness"] is not None]
-    topics = sorted(({"topic": t, "average": round(topic_sum[t] / topic_count[t]),
+    topics = sorted(({"topic": t, "label": topic_name(t, lang), "average": round(topic_sum[t] / topic_count[t]),
                       "students": topic_count[t]} for t in topic_sum), key=lambda x: x["average"])
     return {
         "school": school.to_dict(),
         "subject": subject,
+        "subject_name": subject_name(subject, lang),
+        "subjects": subjects_list(lang),
         "students": students,
         "summary": {
             "school_students": school_students,
@@ -76,5 +79,5 @@ def class_report(db: Session, user: User, subject: str, school_id: int | None = 
             "need_support": sum(s["needs_support"] for s in students),
         },
         "topics": topics,
-        "difficult_topics": [t["topic"] for t in topics if t["average"] < DIFFICULT_TOPIC],
+        "difficult_topics": [t["label"] for t in topics if t["average"] < DIFFICULT_TOPIC],
     }

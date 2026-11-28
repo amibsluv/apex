@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 
 from app.models import Conversation, Message, User
 from app.schemas.intelligence import TutorRequest
+from app.services import achievement_service
 from app.services.intelligence_service import latest_attempts
 
 MODE_RULES = {
@@ -133,6 +134,7 @@ def ask_tutor(db: Session, user: User, data: TutorRequest) -> dict:
 
     grade = student_grade(user, data)
     reply = ask_gemini(tutor_prompt(db, user, data, grade), contents)
+    badges_before = achievement_service.unlocked_codes(achievement_service.stats(db, user))
 
     # Save only after a successful answer, so there are no half-empty chats
     if conversation is None:
@@ -144,5 +146,7 @@ def ask_tutor(db: Session, user: User, data: TutorRequest) -> dict:
     db.add(Message(conversation_id=conversation.id, role="ai", text=reply))
     conversation.updated_at = datetime.now()
     db.commit()
+    badges_after = achievement_service.unlocked_codes(achievement_service.stats(db, user))
     return {"reply": reply, "conversation_id": conversation.id, "title": conversation.title,
-            "mode": data.mode, "language": data.language, "grade": grade}
+            "mode": data.mode, "language": data.language, "grade": grade,
+            "new_badges": sorted(badges_after - badges_before)}
