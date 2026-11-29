@@ -1,6 +1,6 @@
 # APEX - Academic Platform for EXcellence
 
-🌐 **Live application:** https://YOUR-APP.onrender.com  (website: `/web/`, API docs: `/docs`)
+🌐 **Live application:** https://apex-r5sq.onrender.com  (website: `/web/`, API docs: `/docs`)
 > The free Render server sleeps after 15 minutes without visitors — the first page load can take about a minute.
 
 Full-stack platform for the **National School Olympiad of Tajikistan**: FastAPI + PostgreSQL backend,
