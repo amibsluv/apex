@@ -34,7 +34,6 @@ async function loadStats() {
         countUp("stat-schools", schools.length);
         countUp("stat-students", students.length);
         countUp("stat-subjects", subjects.length);
-        document.getElementById("hero-subjects").textContent = subjects.length;
         showCurrentOlympiad(olympiads);
     } catch (error) {
         document.getElementById("hero-status").textContent = t("hero.offline");
@@ -61,7 +60,8 @@ function showCurrentOlympiad(olympiads) {
         return;
     }
     const latest = olympiads.reduce((a, b) => (b.year > a.year ? b : a));   // the newest olympiad
-    document.getElementById("hero-year").textContent = "· " + latest.year;
+    document.getElementById("hero-year").textContent = ", " + latest.year;
+    document.getElementById("hero-title").textContent = "APEX OLYMPIAD " + latest.year;
 
     if (latest.status === "registration") {
         status.textContent = t("hero.registration");

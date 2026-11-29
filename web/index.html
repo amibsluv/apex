@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
     <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -40,27 +40,16 @@
         </div>
     </header>
 
-    <!-- ========== Hero ========== -->
+    <!-- ========== Hero (photo background, like before) ========== -->
     <section class="hero" id="top">
-        <div class="container hero-grid">
-            <div class="hero-content reveal">
-                <div class="hero-pills">
-                    <span class="pill"><span data-i18n="hero.country">Republic of Tajikistan</span> <b id="hero-year"></b></span>
-                    <span class="pill pill-live" id="hero-status" data-i18n="hero.loading">Loading...</span>
-                </div>
-                <p class="hero-sub" data-i18n="hero.sub">National School Olympiad</p>
-                <h1 data-i18n="hero.title">Where Tajikistan's brightest minds rise</h1>
-                <p class="hero-lead" data-i18n="hero.lead"></p>
-                <div class="hero-actions">
-                    <a href="#intelligence" class="btn btn-accent btn-big" data-i18n="hero.start">Start practising</a>
-                    <a href="#results" class="btn btn-ghost btn-big" data-i18n="hero.winners">See the winners</a>
-                </div>
-            </div>
-            <div class="hero-visual reveal">
-                <div class="hero-photo"><img src="img/hero.jpg?v=3" alt="Tajik students with medals and the flag of Tajikistan"></div>
-                <div class="float-chip chip-a">🥇 <span data-i18n="hero.chip1"></span></div>
-                <div class="float-chip chip-b"><b id="hero-subjects">7</b> <span data-i18n="hero.chip2">subjects</span></div>
-                <div class="float-chip chip-c">✨ <span data-i18n="hero.chip3"></span></div>
+        <div class="hero-content reveal">
+            <p class="hero-date"><span data-i18n="hero.country">Republic of Tajikistan</span><span id="hero-year"></span></p>
+            <p class="hero-sub" data-i18n="hero.sub">National School Olympiad</p>
+            <h1 id="hero-title">APEX OLYMPIAD</h1>
+            <p class="hero-status" id="hero-status">…</p>
+            <div class="hero-actions">
+                <a href="#results" class="btn btn-accent btn-big" data-i18n="hero.list">WINNER LIST</a>
+                <a href="#intelligence" class="btn btn-ghost btn-big" data-i18n="hero.start">Start practising</a>
             </div>
         </div>
     </section>
@@ -433,10 +422,10 @@
 
     <div id="toast" class="toast" role="status"></div>
 
-    <script src="i18n.js"></script>
-    <script src="api.js"></script>
-    <script src="script.js"></script>
-    <script src="intelligence.js"></script>
-    <script src="panel.js"></script>
+    <script src="i18n.js?v=5"></script>
+    <script src="api.js?v=5"></script>
+    <script src="script.js?v=5"></script>
+    <script src="intelligence.js?v=5"></script>
+    <script src="panel.js?v=5"></script>
 </body>
 </html>
