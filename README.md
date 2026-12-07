@@ -97,15 +97,32 @@ Send the token as `Authorization: Bearer <token>`. In Swagger: run `/auth/login`
 
 ## Assignment 8: full-stack application
 
+### Website pages
+
+| Page | File | What it shows |
+|---|---|---|
+| Home | `web/index.html` | hero, numbers, how it works, links to all parts, 7 subjects, FAQ |
+| Olympiad | `web/olympiad.html` | rounds, rules, winners, student history, student registration |
+| Learn | `web/learn.html` | adaptive / full tests, Olympiad Readiness Score, learning path, recommendations (login) |
+| AI Tutor | `web/tutor.html` | chat with Gemini, saved conversations, 3 modes, 3 languages (login) |
+| Profile | `web/profile.html` | account, change name and password, readiness in every subject, badges, leaderboard (login) |
+| Dashboard | `web/dashboard.html` | a different panel for every role: admin, jury, teacher, student (login) |
+
+The menu, footer and login window are shared (`web/layout.js`), so every page looks the same.
+
 ### Frontend ↔ backend
 The website (`web/`) is served by FastAPI at `/web/` and calls the same REST API with `fetch`.
 
 | File | What it does |
 |---|---|
 | `web/api.js` | Login / register window, keeps the JWT, sends `Authorization: Bearer <token>`, turns API errors (401, 403, 409, 422…) into readable messages, logs out when the token expires |
-| `web/script.js` | Public pages: statistics, results, history, student registration |
-| `web/intelligence.js` | Student dashboard: adaptive test, readiness, learning path, AI tutor |
-| `web/panel.js` | **My Dashboard** — a different panel for every role |
+| `web/layout.js` | Shared menu (with a mobile ☰ menu), footer, login window |
+| `web/script.js` | Public parts: statistics, subjects, results, history, student registration |
+| `web/learn.js` | Learn page: tests, readiness, learning path |
+| `web/tutor.js` | AI Tutor page |
+| `web/profile.js` | Profile page (uses `PATCH /auth/me`, `POST /auth/me/password`, `GET /api/intelligence/overview`) |
+| `web/achievements.js` | Level, streak, badges, leaderboard (Learn + Profile) |
+| `web/panel.js` | Dashboard page — a different panel for every role |
 
 | Role | Panel in the website |
 |---|---|

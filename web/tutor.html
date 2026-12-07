@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX — AI Tutor</title>
+    <meta name="description" content="APEX: National School Olympiad of Tajikistan with adaptive tests, Olympiad Readiness Score and an AI tutor.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body data-page="tutor">
+    <section class="page-head">
+        <div class="container">
+            <h1 class="title" data-i18n="tutor.pageTitle"></h1>
+            <p class="subtitle" data-i18n="tutor.pageSub"></p>
+        </div>
+    </section>
+    <main class="section section-tight">
+        <div class="container">
+            <div data-login-box></div>
+            <div class="needs-login" hidden>
+                    <!-- AI Tutor -->
+                    <div id="ai-tutor" class="ai-card ai-tutor">
+                        <div class="ai-test-head">
+                            <h3><span data-i18n="tutor.title">AI Tutor</span> <span class="ai-muted" data-i18n="tutor.powered"></span></h3>
+                            <button id="ai-new-chat" class="btn btn-ghost" data-i18n="tutor.new">+ New conversation</button>
+                        </div>
+                        <div class="ai-tutor-layout">
+                            <aside class="ai-convs">
+                                <div class="ai-muted" data-i18n="tutor.mine">My conversations</div>
+                                <div id="ai-conv-list"></div>
+                            </aside>
+                            <div>
+                                <div class="ai-controls">
+                                    <select id="tutor-subject" aria-label="Subject"></select>
+                                    <select id="ai-mode" aria-label="Mode">
+                                        <option value="explain" data-i18n="tutor.explain">Explain mode</option>
+                                        <option value="practice" data-i18n="tutor.practice">Practice mode</option>
+                                        <option value="hint" data-i18n="tutor.hint">Hint mode</option>
+                                    </select>
+                                    <select id="ai-lang" aria-label="Language">
+                                        <option value="tg">Тоҷикӣ</option>
+                                        <option value="ru">Русский</option>
+                                        <option value="en">English</option>
+                                    </select>
+                                    <select id="ai-grade" aria-label="Grade"></select>
+                                </div>
+                                <div id="ai-chat" class="ai-chat"></div>
+                                <form id="ai-chat-form" class="ai-chat-form">
+                                    <input id="ai-message" type="text" maxlength="2000" autocomplete="off"
+                                           data-i18n-placeholder="tutor.placeholder">
+                                    <button type="submit" class="btn btn-accent" data-i18n="tutor.send">Send</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="i18n.js?v=6"></script>
+    <script src="layout.js?v=6"></script>
+    <script src="api.js?v=6"></script>
+    <script src="script.js?v=6"></script>
+    <script src="tutor.js?v=6"></script>
+</body>
+</html>

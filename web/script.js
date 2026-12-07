@@ -1,5 +1,6 @@
-// ===================== Public part of the website =====================
+// ===================== Public parts of the website =====================
 // Numbers, current olympiad, subjects, winners, student history, student registration.
+// This file is used on every page; each part runs only if its elements are on the page.
 // Uses api(), esc(), showStatus() from api.js and t() from i18n.js.
 
 const API = "/api";
@@ -18,6 +19,8 @@ const SUBJECT_NAMES = {
           Biology: "Биология", Geography: "Ҷуғрофия", History: "Таърих" },
 };
 
+const $ = id => document.getElementById(id);   // short helper: an element or null
+
 function subjectLabel(name) {
     return (SUBJECT_NAMES[LANG] && SUBJECT_NAMES[LANG][name]) || name;
 }
@@ -26,6 +29,7 @@ function subjectLabel(name) {
 // ---------- Hero: numbers and current olympiad ----------
 
 async function loadStats() {
+    if (!$("stat-olympiads") && !$("hero-status")) return;
     try {
         const [olympiads, schools, students, subjects] = await Promise.all([
             api(API + "/olympiads"), api(API + "/schools"), api(API + "/students"), api(API + "/subjects")]);
@@ -36,13 +40,14 @@ async function loadStats() {
         countUp("stat-subjects", subjects.length);
         showCurrentOlympiad(olympiads);
     } catch (error) {
-        document.getElementById("hero-status").textContent = t("hero.offline");
+        if ($("hero-status")) $("hero-status").textContent = t("hero.offline");
     }
 }
 
 // Numbers count up from 0 (small animation)
 function countUp(id, target) {
     const el = document.getElementById(id);
+    if (!el) return;
     const start = performance.now();
     const step = now => {
         const progress = Math.min(1, (now - start) / 900);
@@ -53,15 +58,15 @@ function countUp(id, target) {
 }
 
 function showCurrentOlympiad(olympiads) {
-    const status = document.getElementById("hero-status");
+    const status = $("hero-status") || { textContent: "" };
     document.querySelectorAll(".round-card").forEach(card => card.classList.remove("active"));
     if (olympiads.length === 0) {
         status.textContent = t("hero.none");
         return;
     }
     const latest = olympiads.reduce((a, b) => (b.year > a.year ? b : a));   // the newest olympiad
-    document.getElementById("hero-year").textContent = ", " + latest.year;
-    document.getElementById("hero-title").textContent = "APEX OLYMPIAD " + latest.year;
+    if ($("hero-year")) $("hero-year").textContent = ", " + latest.year;
+    if ($("hero-title")) $("hero-title").textContent = "APEX OLYMPIAD " + latest.year;
 
     if (latest.status === "registration") {
         status.textContent = t("hero.registration");
@@ -79,6 +84,7 @@ function showCurrentOlympiad(olympiads) {
 
 async function loadSubjects() {
     const list = document.getElementById("subjects-list");
+    if (!list) return;
     try {
         const subjects = await api(API + "/subjects");
         list.innerHTML = subjects.map(subject => {
@@ -89,7 +95,7 @@ async function loadSubjects() {
                 <h3>${esc(subjectLabel(subject.name))}</h3>
                 ${known ? `<p class="category-meta">${t("subj.topics")}</p>` : ""}
                 <p class="category-info">${esc(desc.startsWith("desc.") ? t("desc.other") : desc)}</p>
-                <a href="#intelligence" class="learn-more" data-practice="${esc(subject.name)}">${t("subj.more")}</a>
+                <a href="learn.html?subject=${encodeURIComponent(subject.name)}" class="learn-more">${t("subj.more")}</a>
             </div>`;
         }).join("");
     } catch (error) {
@@ -102,6 +108,7 @@ async function loadSubjects() {
 
 async function fillSelect(id, path, label) {
     const select = document.getElementById(id);
+    if (!select) return;
     const chosen = select.value;
     try {
         const items = await api(API + path);
@@ -207,23 +214,17 @@ async function addStudent(event) {
 
 // ---------- Connect buttons and start ----------
 
-document.getElementById("results-btn").addEventListener("click", showResults);
-document.getElementById("history-btn").addEventListener("click", showHistory);
-document.getElementById("student-form").addEventListener("submit", addStudent);
-
-// "Practise now" on a subject card opens that subject in APEX Intelligence
-document.getElementById("subjects-list").addEventListener("click", event => {
-    const link = event.target.closest("[data-practice]");
-    if (link) document.dispatchEvent(new CustomEvent("apex:subject", { detail: link.dataset.practice }));
-});
+if ($("results-btn")) $("results-btn").addEventListener("click", showResults);
+if ($("history-btn")) $("history-btn").addEventListener("click", showHistory);
+if ($("student-form")) $("student-form").addEventListener("submit", addStudent);
 
 // When the language changes, draw the parts that came from the server again
 document.addEventListener("apex:lang", () => {
     loadStats();
     loadSubjects();
     loadDropdowns();
-    if (document.getElementById("results-list").children.length) showResults();
-    if (document.getElementById("history-list").children.length) showHistory();
+    if ($("results-list") && $("results-list").children.length) showResults();
+    if ($("history-list") && $("history-list").children.length) showHistory();
 });
 
 loadStats();

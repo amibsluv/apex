@@ -635,3 +635,110 @@ input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 4px r
     .hero-sub { font-size: 20px; }
     .ai-msg { max-width: 92%; }
 }
+
+
+/* =====================================================================
+   Multi-page layout (Home, Olympiad, Learn, AI Tutor, Profile, Dashboard)
+   ===================================================================== */
+.nav-links a.active { color: var(--text); position: relative; }
+.nav-links a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -8px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--grad);
+}
+.menu-btn {
+    display: none;
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+    color: var(--text);
+    background: var(--card-strong);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+/* page title under the menu */
+.page-head { padding: 140px 0 10px; text-align: center; }
+.page-head .title { font-size: clamp(36px, 5vw, 58px); }
+.page-head .subtitle { margin-bottom: 0; }
+.section-tight { padding-top: 40px; }
+
+/* "Log in to continue" box */
+.guest-icon { font-size: 46px; margin-bottom: 6px; }
+.ai-guest h3 { font-size: 26px; margin: 0 0 8px; }
+.ai-guest p { max-width: 560px; margin: 0 auto 24px; }
+
+/* Home: cards that open the other pages */
+.explore { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.explore-card { display: flex; flex-direction: column; padding: 28px 24px; border-radius: var(--radius); transition: transform 0.3s, border-color 0.3s; }
+.explore-card:hover { transform: translateY(-6px); border-color: rgba(139, 92, 246, 0.6); }
+.explore-icon { font-size: 38px; }
+.explore-card h3 { margin: 14px 0 8px; font-size: 22px; }
+.explore-card p { flex: 1; margin: 0 0 16px; color: var(--muted); }
+.explore-card .learn-more { margin: 0; }
+
+/* Profile */
+.profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.profile-top { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
+.profile-top h3 { margin: 0 0 6px; font-size: 24px; }
+.profile-avatar {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    flex: none;
+    font: 700 34px var(--font-head);
+    color: #fff;
+    background: var(--grad);
+    border-radius: 24px;
+    box-shadow: var(--glow);
+}
+.profile-info { display: grid; gap: 10px; }
+.profile-info div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; background: rgba(255, 255, 255, 0.04); border-radius: 14px; }
+.profile-info b { text-align: right; }
+.subject-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.subject-tile { display: flex; gap: 14px; align-items: center; padding: 12px; background: rgba(255, 255, 255, 0.035); border: 1px solid var(--border); border-radius: 18px; transition: 0.2s; }
+.subject-tile:hover { border-color: var(--accent); transform: translateY(-3px); }
+.subject-tile img { width: 72px; height: 72px; object-fit: cover; border-radius: 14px; }
+.subject-tile > div { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tile-ready { font: 700 24px var(--font-head); }
+.tile-ready small { font-size: 13px; color: var(--muted); }
+.tile-ready span { font-size: 14px; }
+
+@media (max-width: 1100px) {
+    .explore { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 960px) {
+    .menu-btn { display: block; }
+    .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        position: absolute;
+        top: 76px;
+        left: 3%;
+        right: 3%;
+        padding: 14px;
+        background: rgba(11, 14, 36, 0.97);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+    }
+    .nav-links.open a { padding: 12px 14px; font-size: 16px; border-radius: 12px; }
+    .nav-links.open a.active { background: var(--card-strong); }
+    .nav-links.open a.active::after { display: none; }
+    .profile-grid { grid-template-columns: 1fr; }
+    .navbar { background: rgba(7, 8, 22, 0.85); backdrop-filter: blur(18px); }
+}
+@media (max-width: 640px) {
+    .explore { grid-template-columns: 1fr; }
+    .page-head { padding-top: 110px; }
+    .nav-right { gap: 6px; }
+    .menu-btn { width: 38px; height: 38px; }
+}

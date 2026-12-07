@@ -40,6 +40,12 @@ def dashboard(subject: str = "Mathematics", db: Session = Depends(get_db), lang:
     return intelligence_service.dashboard(db, current_user, subject, lang)
 
 
+@router.get("/overview")
+def overview(db: Session = Depends(get_db), lang: str = Depends(get_lang),
+             current_user: User = Depends(get_current_user)):
+    return intelligence_service.overview(db, current_user, lang)
+
+
 @router.post("/progress")
 def set_lesson(data: LessonDone, db: Session = Depends(get_db),
                current_user: User = Depends(get_current_user)):

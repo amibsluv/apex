@@ -8,38 +8,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
-<body>
-    <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
-
-    <!-- ========== Navigation ========== -->
-    <header class="navbar" id="navbar">
-        <div class="nav-inner">
-            <a href="#top" class="logo">
-                <span class="logo-mark">A</span>
-                <span class="logo-main">APEX</span>
-            </a>
-            <nav class="nav-links">
-                <a href="#top" data-i18n="nav.home">Home</a>
-                <a href="#intelligence" data-i18n="nav.intelligence">Intelligence</a>
-                <a href="#panel" class="needs-login" hidden data-i18n="nav.dashboard">Dashboard</a>
-                <a href="#categories" data-i18n="nav.subjects">Subjects</a>
-                <a href="#results" data-i18n="nav.winners">Winners</a>
-                <a href="#rules" data-i18n="nav.rules">Rules</a>
-                <a href="#faq" data-i18n="nav.faq">FAQ</a>
-            </nav>
-            <div class="nav-right">
-                <div class="lang-switch" role="group" aria-label="Language">
-                    <button data-lang="tg" title="Тоҷикӣ">TJ</button>
-                    <button data-lang="ru" title="Русский">RU</button>
-                    <button data-lang="en" title="English">EN</button>
-                </div>
-                <div class="nav-buttons" id="account"></div>
-            </div>
-        </div>
-    </header>
-
+<body data-page="home">
     <!-- ========== Hero (photo background, like before) ========== -->
     <section class="hero" id="top">
         <div class="hero-content reveal">
@@ -48,8 +19,8 @@
             <h1 id="hero-title">APEX OLYMPIAD</h1>
             <p class="hero-status" id="hero-status">…</p>
             <div class="hero-actions">
-                <a href="#results" class="btn btn-accent btn-big" data-i18n="hero.list">WINNER LIST</a>
-                <a href="#intelligence" class="btn btn-ghost btn-big" data-i18n="hero.start">Start practising</a>
+                <a href="olympiad.html#results" class="btn btn-accent btn-big" data-i18n="hero.list">WINNER LIST</a>
+                <a href="learn.html" class="btn btn-ghost btn-big" data-i18n="hero.start">Start practising</a>
             </div>
         </div>
     </section>
@@ -65,7 +36,6 @@
     </section>
 
     <main>
-
         <!-- ========== How it works ========== -->
         <section class="section">
             <div class="container">
@@ -84,178 +54,21 @@
             </div>
         </section>
 
-        <!-- ========== APEX Intelligence (student dashboard) ========== -->
-        <section id="intelligence" class="section section-glow">
+        <!-- ========== Explore the platform (links to the other pages) ========== -->
+        <section class="section section-glow">
             <div class="container">
-                <h2 class="title reveal" data-i18n="ai.title">APEX Intelligence</h2>
-                <p class="subtitle reveal" data-i18n="ai.sub"></p>
-
-                <!-- Shown when nobody is logged in -->
-                <div id="ai-guest" class="ai-card ai-guest reveal">
-                    <div class="ai-guest-steps">
-                        <div><b>1</b><span data-i18n="ai.g1"></span></div>
-                        <div><b>2</b><span data-i18n="ai.g2"></span></div>
-                        <div><b>3</b><span data-i18n="ai.g3"></span></div>
-                        <div><b>4</b><span data-i18n="ai.g4"></span></div>
-                        <div><b>5</b><span data-i18n="ai.g5"></span></div>
-                    </div>
-                    <button class="btn btn-accent btn-big" data-open-login data-i18n="ai.loginStart">Log in to start</button>
+                <h2 class="title reveal" data-i18n="home.explore">Explore APEX</h2>
+                <p class="subtitle reveal" data-i18n="home.exploreSub"></p>
+                <div class="explore">
+                    <a href="olympiad.html" class="explore-card glass reveal"><span class="explore-icon">🏆</span>
+                        <h3 data-i18n="nav.olympiad"></h3><p data-i18n="home.c1"></p><span class="learn-more" data-i18n="home.open"></span></a>
+                    <a href="learn.html" class="explore-card glass reveal"><span class="explore-icon">📈</span>
+                        <h3 data-i18n="nav.learn"></h3><p data-i18n="home.c2"></p><span class="learn-more" data-i18n="home.open"></span></a>
+                    <a href="tutor.html" class="explore-card glass reveal"><span class="explore-icon">🤖</span>
+                        <h3 data-i18n="nav.tutor"></h3><p data-i18n="home.c3"></p><span class="learn-more" data-i18n="home.open"></span></a>
+                    <a href="profile.html" class="explore-card glass reveal"><span class="explore-icon">👤</span>
+                        <h3 data-i18n="nav.profile"></h3><p data-i18n="home.c4"></p><span class="learn-more" data-i18n="home.open"></span></a>
                 </div>
-
-                <!-- Student dashboard (after login) -->
-                <div id="ai-app" hidden>
-                    <div class="ai-topbar">
-                        <div>
-                            <div class="ai-muted" data-i18n="ai.dashboard">Student dashboard</div>
-                            <strong id="ai-welcome" class="ai-welcome"></strong>
-                            <div id="ai-profile" class="ai-muted"></div>
-                        </div>
-                        <div id="ai-subjects" class="ai-tabs"></div>
-                    </div>
-
-                    <!-- Achievements strip -->
-                    <div class="ai-card ach-strip" id="ach-strip">
-                        <div class="ach-level">
-                            <div class="ach-level-ring" id="ach-ring"><span id="ach-level">1</span></div>
-                            <div>
-                                <b id="ach-level-text">Level 1</b>
-                                <div class="ai-bar ai-bar-thin"><div id="ach-xp-bar" style="width:0%"></div></div>
-                                <span class="ai-muted" id="ach-xp-text"></span>
-                            </div>
-                        </div>
-                        <div class="ach-streak">
-                            <span class="flame" id="ach-flame">🔥</span>
-                            <div><b id="ach-streak">0</b> <span data-i18n="ach.streak">day streak</span>
-                                <div class="ai-muted" id="ach-streak-sub"></div></div>
-                        </div>
-                        <div class="ach-badges-mini" id="ach-badges-mini"></div>
-                    </div>
-
-                    <div class="ai-grid">
-                        <div class="ai-card ai-ready">
-                            <h3 data-i18n="ai.readiness">Olympiad Readiness</h3>
-                            <div id="ai-ring" class="ai-ring"><span id="ai-ring-value">–</span></div>
-                            <p id="ai-ready-change" class="ai-muted"></p>
-                            <p class="ai-note" data-i18n="ai.readinessNote"></p>
-                        </div>
-                        <div class="ai-card">
-                            <h3 data-i18n="ai.latest">Latest test</h3>
-                            <div id="ai-latest"></div>
-                        </div>
-                        <div class="ai-card">
-                            <h3 data-i18n="ai.formula">How the score is calculated</h3>
-                            <div id="ai-parts"></div>
-                        </div>
-                    </div>
-
-                    <div class="ai-card ai-next" id="ai-next-box">
-                        <div>
-                            <div class="ai-muted" data-i18n="ai.next">Recommended next activity</div>
-                            <strong id="ai-next-text"></strong>
-                        </div>
-                        <div class="ai-actions">
-                            <button id="ai-start-adaptive" class="btn btn-accent" data-i18n="ai.adaptive">Adaptive test</button>
-                            <button id="ai-start-test" class="btn btn-ghost" data-i18n="ai.full">Full diagnostic</button>
-                        </div>
-                    </div>
-
-                    <!-- Smart Assessment -->
-                    <div id="ai-test-box" class="ai-card ai-test" hidden>
-                        <div class="ai-test-head">
-                            <h3 id="ai-test-title">Test</h3>
-                            <div class="ai-actions">
-                                <span id="ai-level" class="chip" hidden></span>
-                                <span id="ai-timer" class="chip">00:00</span>
-                            </div>
-                        </div>
-                        <div id="ai-test-progress" class="ai-bar ai-mb" hidden><div style="width:0%"></div></div>
-                        <form id="ai-test-form"></form>
-                    </div>
-                    <div id="ai-report" class="ai-card" hidden></div>
-
-                    <div class="ai-two">
-                        <div class="ai-card">
-                            <h3 data-i18n="ai.topics">Topic strengths</h3>
-                            <div id="ai-topics"></div>
-                            <h3 class="ai-mt" data-i18n="ai.history">Readiness over time</h3>
-                            <div id="ai-history" class="ai-history"></div>
-                        </div>
-                        <div class="ai-card">
-                            <div class="ai-test-head">
-                                <h3 data-i18n="ai.path">My Learning Path</h3>
-                                <span id="ai-path-progress" class="chip"></span>
-                            </div>
-                            <div id="ai-path"></div>
-                        </div>
-                    </div>
-
-                    <div class="ai-card">
-                        <h3 data-i18n="ai.tips">AI Recommendations</h3>
-                        <ul id="ai-tips" class="ai-tips"></ul>
-                        <button id="ai-ask-weak" class="btn btn-ghost" data-i18n="ai.askWeak"></button>
-                    </div>
-
-                    <!-- AI Tutor -->
-                    <div id="ai-tutor" class="ai-card ai-tutor">
-                        <div class="ai-test-head">
-                            <h3><span data-i18n="tutor.title">AI Tutor</span> <span class="ai-muted" data-i18n="tutor.powered"></span></h3>
-                            <button id="ai-new-chat" class="btn btn-ghost" data-i18n="tutor.new">+ New conversation</button>
-                        </div>
-                        <div class="ai-tutor-layout">
-                            <aside class="ai-convs">
-                                <div class="ai-muted" data-i18n="tutor.mine">My conversations</div>
-                                <div id="ai-conv-list"></div>
-                            </aside>
-                            <div>
-                                <div class="ai-controls">
-                                    <select id="ai-mode" aria-label="Mode">
-                                        <option value="explain" data-i18n="tutor.explain">Explain mode</option>
-                                        <option value="practice" data-i18n="tutor.practice">Practice mode</option>
-                                        <option value="hint" data-i18n="tutor.hint">Hint mode</option>
-                                    </select>
-                                    <select id="ai-lang" aria-label="Language">
-                                        <option value="tg">Тоҷикӣ</option>
-                                        <option value="ru">Русский</option>
-                                        <option value="en">English</option>
-                                    </select>
-                                    <select id="ai-grade" aria-label="Grade"></select>
-                                </div>
-                                <div id="ai-chat" class="ai-chat"></div>
-                                <form id="ai-chat-form" class="ai-chat-form">
-                                    <input id="ai-message" type="text" maxlength="2000" autocomplete="off"
-                                           data-i18n-placeholder="tutor.placeholder">
-                                    <button type="submit" class="btn btn-accent" data-i18n="tutor.send">Send</button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Achievements + leaderboard -->
-                    <div class="ai-two">
-                        <div class="ai-card">
-                            <div class="ai-test-head">
-                                <h3 data-i18n="ach.title">Achievements</h3>
-                                <span class="chip" id="ach-count"></span>
-                            </div>
-                            <div id="ach-badges" class="badges"></div>
-                        </div>
-                        <div class="ai-card">
-                            <h3 data-i18n="ach.leaderboard">Leaderboard</h3>
-                            <p class="ai-muted" data-i18n="ach.lbSub"></p>
-                            <div id="ach-leaderboard"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========== Dashboard: panels for each role (after login) ========== -->
-        <section id="panel" class="section needs-login" hidden>
-            <div class="container">
-                <h2 class="title" data-i18n="panel.title">My Dashboard</h2>
-                <p class="subtitle" id="panel-subtitle"></p>
-                <div id="panel-tabs" class="ai-tabs panel-tabs"></div>
-                <div id="panel-body"></div>
             </div>
         </section>
 
@@ -265,90 +78,6 @@
                 <h2 class="title reveal" data-i18n="subj.title">Subjects</h2>
                 <p class="subtitle reveal" data-i18n="subj.sub"></p>
                 <div id="subjects-list" class="categories"></div>
-            </div>
-        </section>
-
-        <!-- ========== Rounds ========== -->
-        <section id="rounds" class="section section-glow">
-            <div class="container">
-                <h2 class="title reveal" data-i18n="rounds.title">Olympiad rounds</h2>
-                <p class="subtitle reveal" data-i18n="rounds.sub"></p>
-                <div class="rounds">
-                    <div class="round-card glass reveal" data-round="1"><span class="round-num">01</span>
-                        <h3 data-i18n="rounds.r1"></h3><p data-i18n="rounds.r1t"></p><span class="round-date" data-i18n="rounds.r1d"></span></div>
-                    <div class="round-card glass reveal" data-round="2"><span class="round-num">02</span>
-                        <h3 data-i18n="rounds.r2"></h3><p data-i18n="rounds.r2t"></p><span class="round-date" data-i18n="rounds.r2d"></span></div>
-                    <div class="round-card glass reveal" data-round="3"><span class="round-num">03</span>
-                        <h3 data-i18n="rounds.r3"></h3><p data-i18n="rounds.r3t"></p><span class="round-date" data-i18n="rounds.r3d"></span></div>
-                    <div class="round-card glass reveal" data-round="4"><span class="round-num">04</span>
-                        <h3 data-i18n="rounds.r4"></h3><p data-i18n="rounds.r4t"></p><span class="round-date" data-i18n="rounds.r4d"></span></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========== Winners ========== -->
-        <section id="results" class="section">
-            <div class="container">
-                <h2 class="title reveal" data-i18n="win.title">Winners</h2>
-                <p class="subtitle reveal" data-i18n="win.sub"></p>
-                <div class="controls">
-                    <select id="olympiad-select"><option value="" data-i18n="win.loadingOl"></option></select>
-                    <button id="results-btn" class="btn btn-accent" data-i18n="win.show">Show results</button>
-                </div>
-                <p id="results-status" class="status"></p>
-                <div id="results-list" class="grid"></div>
-            </div>
-        </section>
-
-        <!-- ========== Student history ========== -->
-        <section id="history" class="section section-glow">
-            <div class="container">
-                <h2 class="title reveal" data-i18n="hist.title">Student history</h2>
-                <p class="subtitle reveal" data-i18n="hist.sub"></p>
-                <div class="controls">
-                    <select id="student-select"><option value="" data-i18n="hist.loading"></option></select>
-                    <button id="history-btn" class="btn btn-accent" data-i18n="hist.show">Show history</button>
-                </div>
-                <p id="history-status" class="status"></p>
-                <div id="history-list" class="timeline"></div>
-            </div>
-        </section>
-
-        <!-- ========== Rules ========== -->
-        <section id="rules" class="section">
-            <div class="container">
-                <h2 class="title reveal" data-i18n="rules.title">Rules</h2>
-                <p class="subtitle reveal" data-i18n="rules.sub"></p>
-                <div class="rules">
-                    <div class="rule glass reveal"><b>5–11</b><span data-i18n="rules.1"></span></div>
-                    <div class="rule glass reveal"><b>3</b><span data-i18n="rules.2"></span></div>
-                    <div class="rule glass reveal"><b>2</b><span data-i18n="rules.3"></span></div>
-                    <div class="rule glass reveal"><b>60 + 40</b><span data-i18n="rules.4"></span></div>
-                    <div class="rule glass reveal"><b>50% / 60%</b><span data-i18n="rules.5"></span></div>
-                    <div class="rule glass reveal"><b>4 + 4</b><span data-i18n="rules.6"></span></div>
-                    <div class="rule glass reveal"><b>24 h</b><span data-i18n="rules.7"></span></div>
-                    <div class="rule glass reveal"><b>&gt; 40</b><span data-i18n="rules.8"></span></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========== Register a student ========== -->
-        <section id="add" class="section section-glow">
-            <div class="container narrow">
-                <h2 class="title reveal" data-i18n="add.title">Register a student</h2>
-                <p class="subtitle reveal" data-i18n="add.sub"></p>
-                <form id="student-form" class="form glass reveal">
-                    <label><span data-i18n="add.first">First name</span>
-                        <input id="first-name" type="text" placeholder="Farrukh" required minlength="2" maxlength="50"></label>
-                    <label><span data-i18n="add.last">Last name</span>
-                        <input id="last-name" type="text" placeholder="Rahimov" required minlength="2" maxlength="50"></label>
-                    <label><span data-i18n="add.grade">Grade</span>
-                        <input id="grade" type="number" min="5" max="11" placeholder="5 – 11" required></label>
-                    <label><span data-i18n="add.school">School</span>
-                        <select id="school-select" required></select></label>
-                    <button type="submit" class="btn btn-accent btn-wide" data-i18n="add.btn">Add student</button>
-                    <p id="form-status" class="status"></p>
-                </form>
             </div>
         </section>
 
@@ -370,62 +99,9 @@
 
     </main>
 
-    <!-- ========== Footer ========== -->
-    <footer class="footer" id="contact">
-        <div class="container footer-inner">
-            <div>
-                <a href="#top" class="logo"><span class="logo-mark">A</span><span class="logo-main">APEX</span></a>
-                <p class="footer-text" data-i18n="foot.text"></p>
-            </div>
-            <div class="footer-col">
-                <h4 data-i18n="foot.platform">Platform</h4>
-                <a href="#intelligence" data-i18n="nav.intelligence"></a>
-                <a href="#categories" data-i18n="nav.subjects"></a>
-                <a href="#results" data-i18n="nav.winners"></a>
-                <a href="/docs" data-i18n="foot.api"></a>
-            </div>
-            <div class="footer-col">
-                <h4 data-i18n="foot.contact">Contact</h4>
-                <span data-i18n="foot.city"></span>
-                <a href="https://github.com/amibsluv/apex" data-i18n="foot.repo"></a>
-                <a href="#top" data-i18n="foot.top"></a>
-            </div>
-        </div>
-        <p class="footer-small" data-i18n="foot.small"></p>
-    </footer>
-
-    <!-- ========== Login / register window ========== -->
-    <div id="login-modal" class="modal" hidden>
-        <div class="modal-box" role="dialog" aria-labelledby="login-title">
-            <button id="login-close" class="modal-close" aria-label="Close">×</button>
-            <h3 id="login-title"></h3>
-            <form id="login-form" class="form">
-                <label id="login-name-label" hidden><span data-i18n="login.name"></span>
-                    <input id="login-name" type="text" maxlength="100" data-i18n-placeholder="login.namePh"></label>
-                <label><span data-i18n="login.email"></span>
-                    <input id="login-email" type="email" placeholder="you@example.com" required></label>
-                <label><span data-i18n="login.password"></span>
-                    <input id="login-password" type="password" required data-i18n-placeholder="login.passPh"></label>
-                <button type="submit" id="login-submit" class="btn btn-accent btn-wide"></button>
-                <p id="login-status" class="status"></p>
-            </form>
-            <p class="ai-muted"><a href="#" id="login-switch"></a></p>
-            <div id="login-demo" class="login-demo">
-                <div class="ai-muted" data-i18n="login.demo"></div>
-                <button type="button" data-email="user@apex.tj" data-password="User12345"><b data-i18n="role.user"></b> user@apex.tj</button>
-                <button type="button" data-email="teacher@apex.tj" data-password="Teacher12345"><b data-i18n="role.teacher"></b> teacher@apex.tj</button>
-                <button type="button" data-email="jury@apex.tj" data-password="Jury12345"><b data-i18n="role.jury"></b> jury@apex.tj</button>
-                <button type="button" data-email="admin@apex.tj" data-password="Admin12345"><b data-i18n="role.admin"></b> admin@apex.tj</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="toast" class="toast" role="status"></div>
-
-    <script src="i18n.js?v=5"></script>
-    <script src="api.js?v=5"></script>
-    <script src="script.js?v=5"></script>
-    <script src="intelligence.js?v=5"></script>
-    <script src="panel.js?v=5"></script>
+    <script src="i18n.js?v=6"></script>
+    <script src="layout.js?v=6"></script>
+    <script src="api.js?v=6"></script>
+    <script src="script.js?v=6"></script>
 </body>
 </html>

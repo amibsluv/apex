@@ -1,47 +1,19 @@
-// ===================== APEX Intelligence (student dashboard) =====================
-// Uses api(), esc(), toast(), celebrate(), openLogin() and Auth from api.js, t() from i18n.js.
-
-const AI_API = "/api/intelligence";
+// ===================== Learn page: APEX Intelligence student dashboard =====================
+// Tests (adaptive + full diagnostic), Olympiad Readiness Score, learning path, recommendations.
+// Uses api.js, i18n.js, script.js (subject names) and achievements.js (bar(), achievement strip).
 
 const AI = {
     subject: "Mathematics",
     dashboard: null,
     weakestTopic: null,       // translated name of the weakest topic (for the tutor question)
-    conversationId: null,     // the open saved conversation (null = new one)
     timerId: null,
     testStart: 0,
     adaptive: null,           // {answers: [...], question: {...}} while an adaptive test is running
 };
 
-const BADGE_ICONS = {
-    first_test: "🎯", five_tests: "🏃", adaptive: "🧠", explorer: "🧭", all_rounder: "🌍", ready_70: "📈",
-    ready_90: "🚀", perfect: "💯", improver: "⬆️", learner: "📘", scholar: "🎓", curious: "💬",
-    streak_3: "🔥", streak_7: "⚡",
-};
-
-
-// ---------- Small helpers ----------
-
-function barClass(percent) {
-    if (percent < 50) return "weak";
-    if (percent < 80) return "mid";
-    return "";
-}
-
-function bar(label, percent, extra = "") {
-    return `<div class="ai-bar-row">
-        <div class="ai-bar-label"><span>${esc(label)}</span><b>${percent}%${extra}</b></div>
-        <div class="ai-bar"><div class="${barClass(percent)}" style="width:${percent}%"></div></div>
-    </div>`;
-}
-
-function topicLabel(topic, labels) {
-    return (labels && labels[topic]) || topic;
-}
-
 function subjectTitle() {
     const d = AI.dashboard;
-    return d && d.subject === AI.subject ? d.subject_name : AI.subject;
+    return d && d.subject === AI.subject ? d.subject_name : subjectLabel(AI.subject);
 }
 
 
@@ -166,62 +138,6 @@ async function toggleLesson(event) {
         box.disabled = false;
         toast(error.message, "error");
     }
-}
-
-
-// ---------- Achievements + leaderboard ----------
-
-function renderAchievementStrip(a) {
-    if (!a) return;
-    document.getElementById("ach-level").textContent = a.level;
-    document.getElementById("ach-level-text").textContent = `${t("ach.level", { n: a.level })} · ${t("ach.xp", { xp: a.xp })}`;
-    document.getElementById("ach-xp-bar").style.width = a.level_progress + "%";
-    document.getElementById("ach-xp-text").textContent = t("ach.toNext", { left: 100 - a.level_progress, n: a.level + 1 });
-    document.getElementById("ach-streak").textContent = a.streak;
-    document.getElementById("ach-flame").classList.toggle("on", a.streak > 0);
-    document.getElementById("ach-streak-sub").textContent =
-        `${a.active_today ? t("ach.today") : t("ach.notToday")} · ${t("ach.best", { n: a.best_streak })}`;
-    const unlocked = a.badges.filter(b => b.unlocked);
-    document.getElementById("ach-badges-mini").innerHTML = unlocked.length
-        ? unlocked.map(b => `<span title="${esc(t("badge." + b.code))}">${BADGE_ICONS[b.code]}</span>`).join("")
-        : `<span class="ai-muted" style="width:auto;padding:0 12px">${t("ach.badges", { n: 0, total: a.badges.length })}</span>`;
-    document.getElementById("ach-count").textContent = t("ach.badges", { n: a.unlocked, total: a.badges.length });
-    document.getElementById("ach-badges").innerHTML = a.badges.map(b => `
-        <div class="badge-card ${b.unlocked ? "unlocked" : "locked"}" title="${esc(t("badge." + b.code + ".d"))}">
-            <div class="icon">${BADGE_ICONS[b.code]}</div>
-            <b>${t("badge." + b.code)}</b>
-            <small>${t("badge." + b.code + ".d")}</small>
-            ${b.unlocked ? "" : `<div class="ai-bar"><div style="width:${Math.round(b.value * 100 / b.goal)}%"></div></div>
-                                 <small>${b.value} / ${b.goal}</small>`}
-        </div>`).join("");
-}
-
-async function loadAchievements() {
-    if (!Auth.user) return;
-    try {
-        const [a, board] = await Promise.all([api(`${AI_API}/achievements`), api(`${AI_API}/leaderboard`)]);
-        renderAchievementStrip(a);
-        renderLeaderboard(board);
-    } catch (error) {
-        toast(error.message, "error");
-    }
-}
-
-function renderLeaderboard(board) {
-    const box = document.getElementById("ach-leaderboard");
-    if (!board.top.length) {
-        box.innerHTML = `<div class="ai-empty">${t("ach.empty")}</div>`;
-        return;
-    }
-    const row = r => `<div class="lb-row ${r.is_me ? "me" : ""}">
-        <span class="lb-place">${r.place}</span>
-        <span><b>${esc(r.name)}${r.is_me ? ` · ${t("ach.you")}` : ""}</b>
-              <small>${esc(r.school || "—")} · ${t("ach.level", { n: r.level })} · 🔥 ${r.streak} · 🏆 ${r.badges}</small></span>
-        <span class="lb-xp">${r.xp}<small>XP</small></span></div>`;
-    let html = board.top.map(row).join("");
-    if (board.me && !board.top.some(r => r.is_me)) html += row(board.me);
-    if (board.me) html += `<p class="ai-muted center">${t("ach.yourPlace", { place: board.me.place, total: board.total })}</p>`;
-    box.innerHTML = html;
 }
 
 
@@ -398,147 +314,18 @@ function showReport(r) {
 }
 
 
-// ---------- AI Tutor with saved conversations ----------
-
-// **bold** from the AI becomes bold text (everything else stays plain, safe text)
-function formatReply(text) {
-    return esc(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
-}
-
-function addMessage(role, text) {
-    const chat = document.getElementById("ai-chat");
-    const div = document.createElement("div");
-    div.className = "ai-msg " + role;
-    if (role === "ai") div.innerHTML = formatReply(text);
-    else div.textContent = text;
-    chat.appendChild(div);
-    chat.scrollTop = chat.scrollHeight;
-    return div;
-}
-
-function greeting() {
-    document.getElementById("ai-chat").innerHTML = "";
-    addMessage("ai", t("tutor.hello"));
-}
-
-function newConversation() {
-    AI.conversationId = null;
-    greeting();
-    renderConversationList();
-    document.getElementById("ai-message").focus({ preventScroll: true });
-}
-
-let conversations = [];
-
-async function loadConversations() {
-    try {
-        conversations = await api(`${AI_API}/conversations`);
-        renderConversationList();
-    } catch (error) {
-        toast(error.message, "error");
-    }
-}
-
-function renderConversationList() {
-    const list = document.getElementById("ai-conv-list");
-    if (!conversations.length) {
-        list.innerHTML = `<div class="ai-empty ai-empty-small">${t("tutor.none")}</div>`;
-        return;
-    }
-    list.innerHTML = conversations.map(c => `
-        <div class="ai-conv ${c.id === AI.conversationId ? "active" : ""}" data-id="${c.id}">
-            <span>${esc(c.title)}<small>${esc(subjectLabel(c.subject))}</small></span>
-            <button class="ai-conv-del" data-delete="${c.id}" aria-label="Delete">×</button>
-        </div>`).join("");
-}
-
-async function openConversation(id) {
-    try {
-        const c = await api(`${AI_API}/conversations/${id}`);
-        AI.conversationId = c.id;
-        document.getElementById("ai-chat").innerHTML = "";
-        c.messages.forEach(m => addMessage(m.role, m.text));
-        renderConversationList();
-    } catch (error) {
-        toast(error.message, "error");
-    }
-}
-
-async function deleteConversation(id) {
-    try {
-        await api(`${AI_API}/conversations/${id}`, "DELETE");
-        if (AI.conversationId === id) newConversation();
-        conversations = conversations.filter(c => c.id !== id);
-        renderConversationList();
-        toast(t("tutor.deleted"));
-    } catch (error) {
-        toast(error.message, "error");
-    }
-}
-
-async function sendMessage(event) {
-    if (event) event.preventDefault();
-    const input = document.getElementById("ai-message");
-    const message = input.value.trim();
-    if (!message) return;
-    input.value = "";
-
-    addMessage("student", message);
-    const loading = addMessage("ai", t("tutor.thinking"));
-    loading.classList.add("loading");
-    const button = document.querySelector("#ai-chat-form button");
-    button.disabled = true;
-
-    const grade = document.getElementById("ai-grade").value;
-    try {
-        const data = await api(`${AI_API}/tutor`, "POST", {
-            message,
-            subject: AI.subject,
-            grade: grade ? Number(grade) : null,
-            language: document.getElementById("ai-lang").value,
-            mode: document.getElementById("ai-mode").value,
-            conversation_id: AI.conversationId,
-        });
-        loading.remove();
-        addMessage("ai", data.reply);
-        celebrate(data.new_badges);
-        if (AI.conversationId !== data.conversation_id) {
-            AI.conversationId = data.conversation_id;
-            loadConversations();
-        }
-    } catch (error) {
-        loading.remove();
-        addMessage("error", "⚠ " + error.message);
-        input.value = message;   // give the message back so it can be sent again
-    } finally {
-        button.disabled = false;
-        input.focus({ preventScroll: true });
-    }
-}
+// ---------- Ask the AI Tutor (opens the AI Tutor page with a ready question) ----------
 
 function askAboutWeakTopic() {
-    newConversation();
-    document.getElementById("ai-tutor").scrollIntoView({ behavior: "smooth" });
-    if (AI.weakestTopic) {
-        document.getElementById("ai-message").value = t("tutor.askWeak", { topic: AI.weakestTopic });
-        document.getElementById("ai-mode").value = "explain";
-    } else {
-        document.getElementById("ai-message").value = t("tutor.askHard", { subject: subjectTitle() });
-        document.getElementById("ai-mode").value = "practice";
-    }
-    sendMessage();
+    const question = AI.weakestTopic
+        ? t("tutor.askWeak", { topic: AI.weakestTopic })
+        : t("tutor.askHard", { subject: subjectTitle() });
+    const mode = AI.weakestTopic ? "explain" : "practice";
+    location.href = `tutor.html?subject=${encodeURIComponent(AI.subject)}&mode=${mode}&ask=${encodeURIComponent(question)}`;
 }
 
 
 // ---------- Start ----------
-
-function fillGradeSelect() {
-    const grade = document.getElementById("ai-grade");
-    const chosen = grade.value;
-    grade.innerHTML = `<option value="">${t("tutor.gradeAuto")}</option>` +
-        [5, 6, 7, 8, 9, 10, 11].map(g => `<option value="${g}">${t("tutor.grade", { n: g })}</option>`).join("");
-    grade.value = chosen;
-}
 
 function chooseSubject(subject) {
     AI.subject = subject;
@@ -546,60 +333,32 @@ function chooseSubject(subject) {
     clearInterval(AI.timerId);
     document.getElementById("ai-test-box").hidden = true;
     document.getElementById("ai-report").hidden = true;
+    history.replaceState(null, "", `learn.html?subject=${encodeURIComponent(subject)}`);
     loadDashboard();
 }
 
-function showIntelligence(user) {
-    document.getElementById("ai-guest").hidden = Boolean(user);
-    document.getElementById("ai-app").hidden = !user;
-    clearInterval(AI.timerId);
-    document.getElementById("ai-test-box").hidden = true;
-    document.getElementById("ai-report").hidden = true;
-    if (user) {
-        AI.conversationId = null;
-        greeting();
-        loadDashboard();
-        loadConversations();
-        loadAchievements();
-    } else {
-        conversations = [];
-    }
-}
+function initLearn() {
+    // learn.html?subject=Chemistry opens that subject (links from the Home and Profile pages)
+    const fromLink = new URLSearchParams(location.search).get("subject");
+    if (fromLink && SUBJECT_IMAGES[fromLink]) AI.subject = fromLink;
 
-function initIntelligence() {
-    fillGradeSelect();
-    document.getElementById("ai-lang").value = LANG;
-
-    document.querySelectorAll("[data-open-login]").forEach(b => b.addEventListener("click", () => openLogin()));
     document.getElementById("ai-start-adaptive").addEventListener("click", startAdaptive);
     document.getElementById("ai-start-test").addEventListener("click", startDiagnostic);
     document.getElementById("ai-test-form").addEventListener("submit", testSubmitted);
     document.getElementById("ai-path").addEventListener("change", toggleLesson);
     document.getElementById("ai-ask-weak").addEventListener("click", askAboutWeakTopic);
-    document.getElementById("ai-chat-form").addEventListener("submit", sendMessage);
-    document.getElementById("ai-new-chat").addEventListener("click", newConversation);
-    document.getElementById("ai-conv-list").addEventListener("click", event => {
-        const del = event.target.closest("[data-delete]");
-        if (del) { deleteConversation(Number(del.dataset.delete)); return; }
-        const item = event.target.closest("[data-id]");
-        if (item) openConversation(Number(item.dataset.id));
-    });
     document.getElementById("ai-subjects").addEventListener("click", event => {
         const subject = event.target.dataset.subject;
         if (subject) chooseSubject(subject);
     });
 
-    document.addEventListener("apex:user", event => showIntelligence(event.detail));
-    document.addEventListener("apex:subject", event => { if (Auth.user) chooseSubject(event.detail); });
-    document.addEventListener("apex:lang", () => {
-        fillGradeSelect();
-        document.getElementById("ai-lang").value = LANG;   // the tutor answers in the site language
-        if (!Auth.user) return;
-        if (AI.conversationId === null) greeting();
-        renderConversationList();
-        loadDashboard();
-        loadAchievements();
+    document.addEventListener("apex:user", event => {
+        clearInterval(AI.timerId);
+        document.getElementById("ai-test-box").hidden = true;
+        document.getElementById("ai-report").hidden = true;
+        if (event.detail) loadDashboard();
     });
+    document.addEventListener("apex:lang", () => { if (Auth.user) loadDashboard(); });
 }
 
-initIntelligence();
+initLearn();

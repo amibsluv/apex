@@ -4,7 +4,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models import School, Student, User
-from app.schemas.user import RoleUpdate, UserLinks, UserLogin, UserRegister
+from app.schemas.user import PasswordChange, ProfileUpdate, RoleUpdate, UserLinks, UserLogin, UserRegister
 from app.security import create_access_token, hash_password, verify_password
 
 
@@ -33,6 +33,24 @@ def login_user(db: Session, data: UserLogin) -> dict:
 
     token = create_access_token(user.id, user.role)
     return {"access_token": token, "token_type": "bearer", "user": user.to_dict()}
+
+
+def update_profile(db: Session, user: User, data: ProfileUpdate) -> dict:
+    """A user changes their own name (email and role cannot be changed here)."""
+    user.full_name = data.full_name.strip()
+    db.commit()
+    return user.to_dict()
+
+
+def change_password(db: Session, user: User, data: PasswordChange) -> dict:
+    """The current password must be correct; the new one is hashed before saving."""
+    if not verify_password(data.current_password, user.hashed_password):
+        raise HTTPException(status_code=400, detail="The current password is not correct")
+    if data.current_password == data.new_password:
+        raise HTTPException(status_code=400, detail="The new password must be different")
+    user.hashed_password = hash_password(data.new_password)
+    db.commit()
+    return {"message": "Password changed"}
 
 
 def get_users(db: Session) -> list:

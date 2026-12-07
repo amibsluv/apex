@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX — Olympiad</title>
+    <meta name="description" content="APEX: National School Olympiad of Tajikistan with adaptive tests, Olympiad Readiness Score and an AI tutor.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body data-page="olympiad">
+    <section class="page-head">
+        <div class="container">
+            <h1 class="title" data-i18n="olymp.title"></h1>
+            <p class="subtitle" data-i18n="olymp.sub"></p>
+        </div>
+    </section>
+    <main>
+        <!-- ========== Rounds ========== -->
+        <section id="rounds" class="section section-glow">
+            <div class="container">
+                <h2 class="title reveal" data-i18n="rounds.title">Olympiad rounds</h2>
+                <p class="subtitle reveal" data-i18n="rounds.sub"></p>
+                <div class="rounds">
+                    <div class="round-card glass reveal" data-round="1"><span class="round-num">01</span>
+                        <h3 data-i18n="rounds.r1"></h3><p data-i18n="rounds.r1t"></p><span class="round-date" data-i18n="rounds.r1d"></span></div>
+                    <div class="round-card glass reveal" data-round="2"><span class="round-num">02</span>
+                        <h3 data-i18n="rounds.r2"></h3><p data-i18n="rounds.r2t"></p><span class="round-date" data-i18n="rounds.r2d"></span></div>
+                    <div class="round-card glass reveal" data-round="3"><span class="round-num">03</span>
+                        <h3 data-i18n="rounds.r3"></h3><p data-i18n="rounds.r3t"></p><span class="round-date" data-i18n="rounds.r3d"></span></div>
+                    <div class="round-card glass reveal" data-round="4"><span class="round-num">04</span>
+                        <h3 data-i18n="rounds.r4"></h3><p data-i18n="rounds.r4t"></p><span class="round-date" data-i18n="rounds.r4d"></span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== Winners ========== -->
+        <section id="results" class="section">
+            <div class="container">
+                <h2 class="title reveal" data-i18n="win.title">Winners</h2>
+                <p class="subtitle reveal" data-i18n="win.sub"></p>
+                <div class="controls">
+                    <select id="olympiad-select"><option value="" data-i18n="win.loadingOl"></option></select>
+                    <button id="results-btn" class="btn btn-accent" data-i18n="win.show">Show results</button>
+                </div>
+                <p id="results-status" class="status"></p>
+                <div id="results-list" class="grid"></div>
+            </div>
+        </section>
+
+        <!-- ========== Student history ========== -->
+        <section id="history" class="section section-glow">
+            <div class="container">
+                <h2 class="title reveal" data-i18n="hist.title">Student history</h2>
+                <p class="subtitle reveal" data-i18n="hist.sub"></p>
+                <div class="controls">
+                    <select id="student-select"><option value="" data-i18n="hist.loading"></option></select>
+                    <button id="history-btn" class="btn btn-accent" data-i18n="hist.show">Show history</button>
+                </div>
+                <p id="history-status" class="status"></p>
+                <div id="history-list" class="timeline"></div>
+            </div>
+        </section>
+
+        <!-- ========== Rules ========== -->
+        <section id="rules" class="section">
+            <div class="container">
+                <h2 class="title reveal" data-i18n="rules.title">Rules</h2>
+                <p class="subtitle reveal" data-i18n="rules.sub"></p>
+                <div class="rules">
+                    <div class="rule glass reveal"><b>5–11</b><span data-i18n="rules.1"></span></div>
+                    <div class="rule glass reveal"><b>3</b><span data-i18n="rules.2"></span></div>
+                    <div class="rule glass reveal"><b>2</b><span data-i18n="rules.3"></span></div>
+                    <div class="rule glass reveal"><b>60 + 40</b><span data-i18n="rules.4"></span></div>
+                    <div class="rule glass reveal"><b>50% / 60%</b><span data-i18n="rules.5"></span></div>
+                    <div class="rule glass reveal"><b>4 + 4</b><span data-i18n="rules.6"></span></div>
+                    <div class="rule glass reveal"><b>24 h</b><span data-i18n="rules.7"></span></div>
+                    <div class="rule glass reveal"><b>&gt; 40</b><span data-i18n="rules.8"></span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== Register a student ========== -->
+        <section id="add" class="section section-glow">
+            <div class="container narrow">
+                <h2 class="title reveal" data-i18n="add.title">Register a student</h2>
+                <p class="subtitle reveal" data-i18n="add.sub"></p>
+                <form id="student-form" class="form glass reveal">
+                    <label><span data-i18n="add.first">First name</span>
+                        <input id="first-name" type="text" placeholder="Farrukh" required minlength="2" maxlength="50"></label>
+                    <label><span data-i18n="add.last">Last name</span>
+                        <input id="last-name" type="text" placeholder="Rahimov" required minlength="2" maxlength="50"></label>
+                    <label><span data-i18n="add.grade">Grade</span>
+                        <input id="grade" type="number" min="5" max="11" placeholder="5 – 11" required></label>
+                    <label><span data-i18n="add.school">School</span>
+                        <select id="school-select" required></select></label>
+                    <button type="submit" class="btn btn-accent btn-wide" data-i18n="add.btn">Add student</button>
+                    <p id="form-status" class="status"></p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="i18n.js?v=6"></script>
+    <script src="layout.js?v=6"></script>
+    <script src="api.js?v=6"></script>
+    <script src="script.js?v=6"></script>
+</body>
+</html>

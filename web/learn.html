@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX — Learn</title>
+    <meta name="description" content="APEX: National School Olympiad of Tajikistan with adaptive tests, Olympiad Readiness Score and an AI tutor.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body data-page="learn">
+    <section class="page-head">
+        <div class="container">
+            <h1 class="title" data-i18n="ai.title"></h1>
+            <p class="subtitle" data-i18n="ai.sub"></p>
+        </div>
+    </section>
+    <main class="section section-tight">
+        <div class="container">
+            <div data-login-box></div>
+            <div class="needs-login" hidden>
+                    <div class="ai-topbar">
+                        <div>
+                            <div class="ai-muted" data-i18n="ai.dashboard">Student dashboard</div>
+                            <strong id="ai-welcome" class="ai-welcome"></strong>
+                            <div id="ai-profile" class="ai-muted"></div>
+                        </div>
+                        <div id="ai-subjects" class="ai-tabs"></div>
+                    </div>
+
+                    <!-- Level and streak -->
+                    <div class="ai-card ach-strip" id="ach-strip">
+                        <div class="ach-level">
+                            <div class="ach-level-ring" id="ach-ring"><span id="ach-level">1</span></div>
+                            <div>
+                                <b id="ach-level-text">Level 1</b>
+                                <div class="ai-bar ai-bar-thin"><div id="ach-xp-bar" style="width:0%"></div></div>
+                                <span class="ai-muted" id="ach-xp-text"></span>
+                            </div>
+                        </div>
+                        <div class="ach-streak">
+                            <span class="flame" id="ach-flame">🔥</span>
+                            <div><b id="ach-streak">0</b> <span data-i18n="ach.streak">day streak</span>
+                                <div class="ai-muted" id="ach-streak-sub"></div></div>
+                        </div>
+                        <div class="ach-badges-mini" id="ach-badges-mini"></div>
+                    </div>
+
+                    <div class="ai-grid">
+                        <div class="ai-card ai-ready">
+                            <h3 data-i18n="ai.readiness">Olympiad Readiness</h3>
+                            <div id="ai-ring" class="ai-ring"><span id="ai-ring-value">–</span></div>
+                            <p id="ai-ready-change" class="ai-muted"></p>
+                            <p class="ai-note" data-i18n="ai.readinessNote"></p>
+                        </div>
+                        <div class="ai-card">
+                            <h3 data-i18n="ai.latest">Latest test</h3>
+                            <div id="ai-latest"></div>
+                        </div>
+                        <div class="ai-card">
+                            <h3 data-i18n="ai.formula">How the score is calculated</h3>
+                            <div id="ai-parts"></div>
+                        </div>
+                    </div>
+
+                    <div class="ai-card ai-next" id="ai-next-box">
+                        <div>
+                            <div class="ai-muted" data-i18n="ai.next">Recommended next activity</div>
+                            <strong id="ai-next-text"></strong>
+                        </div>
+                        <div class="ai-actions">
+                            <button id="ai-start-adaptive" class="btn btn-accent" data-i18n="ai.adaptive">Adaptive test</button>
+                            <button id="ai-start-test" class="btn btn-ghost" data-i18n="ai.full">Full diagnostic</button>
+                        </div>
+                    </div>
+
+                    <!-- Smart Assessment -->
+                    <div id="ai-test-box" class="ai-card ai-test" hidden>
+                        <div class="ai-test-head">
+                            <h3 id="ai-test-title">Test</h3>
+                            <div class="ai-actions">
+                                <span id="ai-level" class="chip" hidden></span>
+                                <span id="ai-timer" class="chip">00:00</span>
+                            </div>
+                        </div>
+                        <div id="ai-test-progress" class="ai-bar ai-mb" hidden><div style="width:0%"></div></div>
+                        <form id="ai-test-form"></form>
+                    </div>
+                    <div id="ai-report" class="ai-card" hidden></div>
+
+                    <div class="ai-two">
+                        <div class="ai-card">
+                            <h3 data-i18n="ai.topics">Topic strengths</h3>
+                            <div id="ai-topics"></div>
+                            <h3 class="ai-mt" data-i18n="ai.history">Readiness over time</h3>
+                            <div id="ai-history" class="ai-history"></div>
+                        </div>
+                        <div class="ai-card">
+                            <div class="ai-test-head">
+                                <h3 data-i18n="ai.path">My Learning Path</h3>
+                                <span id="ai-path-progress" class="chip"></span>
+                            </div>
+                            <div id="ai-path"></div>
+                        </div>
+                    </div>
+
+                    <div class="ai-card">
+                        <h3 data-i18n="ai.tips">AI Recommendations</h3>
+                        <ul id="ai-tips" class="ai-tips"></ul>
+                        <button id="ai-ask-weak" class="btn btn-ghost" data-i18n="ai.askWeak"></button>
+                        <a href="tutor.html" class="btn btn-ghost" data-i18n="nav.tutor"></a>
+                    </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="i18n.js?v=6"></script>
+    <script src="layout.js?v=6"></script>
+    <script src="api.js?v=6"></script>
+    <script src="script.js?v=6"></script>
+    <script src="achievements.js?v=6"></script>
+    <script src="learn.js?v=6"></script>
+</body>
+</html>

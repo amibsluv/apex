@@ -336,3 +336,21 @@ def dashboard(db: Session, user: User, subject: str, lang: str = "en") -> dict:
                      "mode": a.mode} for a in reversed(attempts)],
     })
     return result
+
+
+def overview(db: Session, user: User, lang: str = "en") -> list:
+    """Profile page: the latest result of the user in every subject."""
+    rows = []
+    for subject in QUESTIONS:
+        attempts = latest_attempts(db, user, subject, limit=2)
+        latest = attempts[0] if attempts else None
+        rows.append({
+            "subject": subject,
+            "name": subject_name(subject, lang),
+            "tests": len(latest_attempts(db, user, subject, limit=1000)),
+            "readiness": latest.readiness if latest else None,
+            "previous": attempts[1].readiness if len(attempts) > 1 else None,
+            "score": latest.score if latest else None,
+            "date": latest.created_at.strftime("%d.%m.%Y") if latest else None,
+        })
+    return rows

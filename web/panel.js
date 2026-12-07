@@ -473,4 +473,4 @@ document.addEventListener("apex:user", event => {
 });
 document.addEventListener("apex:lang", () => { if (Auth.user) renderPanel(Auth.user); });
 
-initAuth();   // from api.js: restores the saved login and tells all parts of the page
+

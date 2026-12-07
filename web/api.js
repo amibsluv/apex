@@ -3,6 +3,8 @@
 // sends requests with "Authorization: Bearer <token>" and the chosen language ("X-Lang"),
 // and shows errors. Texts come from i18n.js (t()).
 
+const AI_API = "/api/intelligence";
+
 const Auth = {
     token: null,
     user: null,      // {id, email, full_name, role, student_id, school_id}
@@ -149,13 +151,14 @@ async function restoreSession() {
 function renderAccount() {
     const box = document.getElementById("account");
     document.querySelectorAll(".needs-login").forEach(el => { el.hidden = !Auth.user; });
+    document.querySelectorAll(".guest-only").forEach(el => { el.hidden = Boolean(Auth.user); });
     if (!Auth.user) {
         box.innerHTML = `<button class="btn btn-accent" id="login-open">${t("nav.login")}</button>`;
         document.getElementById("login-open").addEventListener("click", () => openLogin());
         return;
     }
     box.innerHTML = `
-        <a href="#panel" class="account-chip" title="${esc(Auth.user.email)}">
+        <a href="profile.html" class="account-chip" title="${esc(Auth.user.email)}">
             <span class="account-avatar">${esc(Auth.user.full_name.charAt(0).toUpperCase())}</span>
             <span><b>${esc(Auth.user.full_name.split(" ")[0])}</b><small>${roleName(Auth.user.role)}</small></span>
         </a>
@@ -262,10 +265,12 @@ function initPage() {
     document.addEventListener("keydown", event => {
         if (event.key === "Escape") closeLogin();
     });
-}
-
-function initAuth() {
-    restoreSession();
+    // every "Log in" button on any page
+    document.addEventListener("click", event => {
+        if (event.target.closest("[data-open-login]")) openLogin();
+    });
 }
 
 initPage();
+// after all scripts of the page are loaded: check the saved login and tell every part of the page
+document.addEventListener("DOMContentLoaded", restoreSession);
